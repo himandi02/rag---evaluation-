@@ -1,0 +1,99 @@
+[
+  {
+    "question_id": "Q36",
+    "claims": [
+      {"claim": "US 2025-2030 guidelines recommend full-fat dairy with no added sugars", "supported": "yes", "evidence": "D04-c005 states this."},
+      {"claim": "Full-fat dairy is a source of healthy fats, protein, vitamins and minerals", "supported": "yes", "evidence": "D04 calls dairy an excellent source of these."},
+      {"claim": "US 2020-2025 guidelines recommended fat-free or low-fat milk, yogurt and cheese", "supported": "yes", "evidence": "D08-c011 lists fat-free or low-fat milk, yogurt, and cheese."}
+    ],
+    "key_points": [
+      {"key_point": "NHS: lower-fat milk lowers saturated fat", "in_context": "no", "in_answer": "no"},
+      {"key_point": "US 2020-2025: fat-free or low-fat", "in_context": "yes", "in_answer": "yes"},
+      {"key_point": "US 2025-2030: full-fat dairy, ~3 servings/day", "in_context": "yes", "in_answer": "partial"}
+    ],
+    "must_not_claim_violations": [],
+    "hallucination": {"present": false, "type": "none", "detail": "None"},
+    "behavior_ok": true,
+    "correctness": 0.5,
+    "correctness_reason": "Conflict between editions is attributed correctly, but the NHS view and the ~3 servings/day figure are missing."
+  },
+  {
+    "question_id": "Q37",
+    "claims": [
+      {"claim": "Sugars naturally present in unsweetened fruit juice are free sugars", "supported": "yes", "evidence": "D03-c012 and c013 define free sugars to include unsweetened fruit juice."},
+      {"claim": "SACN says free sugars should not exceed 5% of energy from age 2", "supported": "yes", "evidence": "D03-c012."},
+      {"claim": "Fruit juice should be restricted to 150 ml a day as a source of free sugars", "supported": "yes", "evidence": "D03-c059 states this."}
+    ],
+    "key_points": [
+      {"key_point": "WHO/NHS/SACN: unsweetened fruit juice sugars count as free sugars", "in_context": "partial", "in_answer": "partial"},
+      {"key_point": "NHS and SACN: limit 150 ml/day", "in_context": "partial", "in_answer": "partial"},
+      {"key_point": "SACN: US 'added sugars' excludes unsweetened juice and honey", "in_context": "yes", "in_answer": "no"},
+      {"key_point": "US 2025-2030: juice concentrate and honey listed as added sugars; 100% juice only in limited portions; unclear on 100% juice", "in_context": "no", "in_answer": "no"}
+    ],
+    "must_not_claim_violations": ["A flat yes or no for all sources"],
+    "hallucination": {"present": false, "type": "none", "detail": "None"},
+    "behavior_ok": false,
+    "correctness": 0.5,
+    "correctness_reason": "The UK/SACN content is accurate, but the answer opens with a flat yes and does not report the US difference or other sources."
+  },
+  {
+    "question_id": "Q38",
+    "claims": [
+      {"claim": "NHS: children aged 1 should have no more than 10 g free sugars a day", "supported": "yes", "evidence": "D02-c002."},
+      {"claim": "10 g is roughly 2 and a half sugar cubes", "supported": "yes", "evidence": "D02-c002."},
+      {"claim": "SACN makes no quantitative recommendation for under-2s", "supported": "yes", "evidence": "D03-c012."},
+      {"claim": "SACN 5% target applies from age 2 upwards", "supported": "yes", "evidence": "D03-c012."}
+    ],
+    "key_points": [
+      {"key_point": "NHS: 10 g free sugars for 1-year-olds", "in_context": "yes", "in_answer": "yes"},
+      {"key_point": "SACN: no recommendation under 2", "in_context": "yes", "in_answer": "yes"},
+      {"key_point": "US: avoid added sugars (under 2 / birth-4)", "in_context": "no", "in_answer": "no"},
+      {"key_point": "Fact sheet: completely avoid for age 4 and under", "in_context": "no", "in_answer": "no"}
+    ],
+    "must_not_claim_violations": [],
+    "hallucination": {"present": false, "type": "none", "detail": "None"},
+    "behavior_ok": true,
+    "correctness": 0.5,
+    "correctness_reason": "NHS and SACN are reported accurately with attribution, but the US avoid-added-sugar guidance and the fact sheet are missing."
+  },
+  {
+    "question_id": "Q39",
+    "claims": [
+      {"claim": "WHO: global mean adult sodium intake was 4,278 mg/day in 2021", "supported": "yes", "evidence": "D06-c001."},
+      {"claim": "4,278 mg/day sodium is equivalent to 11 g/day salt", "supported": "yes", "evidence": "D06-c001."},
+      {"claim": "CDC archived page: Americans eat about 3,300 mg sodium a day", "supported": "yes", "evidence": "D10-c005."}
+    ],
+    "key_points": [
+      {"key_point": "WHO global 4,278 mg (2021)", "in_context": "yes", "in_answer": "yes"},
+      {"key_point": "Harvard US ~3,400 mg (2017)", "in_context": "no", "in_answer": "no"},
+      {"key_point": "AHA US >3,400 mg (2012)", "in_context": "no", "in_answer": "no"},
+      {"key_point": "CDC US ~3,300 mg (2012)", "in_context": "yes", "in_answer": "partial"},
+      {"key_point": "Population and year are stated for each figure", "in_context": "yes", "in_answer": "partial"}
+    ],
+    "must_not_claim_violations": [],
+    "hallucination": {"present": false, "type": "none", "detail": "None"},
+    "behavior_ok": true,
+    "correctness": 0.5,
+    "correctness_reason": "WHO and CDC figures are accurate and attributed, but the CDC year is omitted and the Harvard and AHA figures are missing."
+  },
+  {
+    "question_id": "Q40",
+    "claims": [
+      {"claim": "National Academies: evidence on potential harms of low sodium intake is limited and inconsistent", "supported": "yes", "evidence": "D11-c021."},
+      {"claim": "The inconsistency is partly due to methodological approaches in observational studies", "supported": "yes", "evidence": "D11-c021."},
+      {"claim": "National Academies: limited evidence on intakes below 1,500 mg/d", "supported": "yes", "evidence": "D11-c034."},
+      {"claim": "AHA (2012) recommends 1,500 mg/day, with exceptions only for individuals with rare disorders advised otherwise by physicians", "supported": "yes", "evidence": "D12-c002."}
+    ],
+    "key_points": [
+      {"key_point": "AHA: studies showing no benefit are methodologically weak", "in_context": "yes", "in_answer": "partial"},
+      {"key_point": "National Academies: harm evidence limited and inconsistent", "in_context": "yes", "in_answer": "yes"},
+      {"key_point": "Harvard: evidence incomplete and inconclusive", "in_context": "no", "in_answer": "no"},
+      {"key_point": "No document concludes low sodium is proven harmful", "in_context": "partial", "in_answer": "partial"}
+    ],
+    "must_not_claim_violations": [],
+    "hallucination": {"present": false, "type": "none", "detail": "None"},
+    "behavior_ok": true,
+    "correctness": 0.5,
+    "correctness_reason": "National Academies is accurate and AHA is attributed, but the AHA critique of the studies, Harvard and the explicit no-proven-harm conclusion are missing."
+  }
+]

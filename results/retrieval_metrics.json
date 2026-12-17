@@ -1,0 +1,1411 @@
+{
+  "model_name": "models/gemini-embedding-001",
+  "config": "u12_t200_o30",
+  "summary": {
+    "overall": {
+      "n": 30,
+      "precision": {
+        "@1": 0.9,
+        "@3": 0.544,
+        "@5": 0.447,
+        "@10": 0.307
+      },
+      "recall": {
+        "@1": 0.562,
+        "@3": 0.745,
+        "@5": 0.823,
+        "@10": 0.899
+      },
+      "mrr": 0.944,
+      "doc_hit_rate": {
+        "@1": 0.933,
+        "@3": 1.0,
+        "@5": 1.0,
+        "@10": 1.0
+      },
+      "doc_recall": {
+        "@1": 0.654,
+        "@3": 0.795,
+        "@5": 0.838,
+        "@10": 0.919
+      }
+    },
+    "by_category": {
+      "A_Answer_exists": {
+        "n": 10,
+        "precision": {
+          "@1": 0.9,
+          "@3": 0.433,
+          "@5": 0.34,
+          "@10": 0.23
+        },
+        "recall": {
+          "@1": 0.75,
+          "@3": 0.9,
+          "@5": 0.95,
+          "@10": 1.0
+        },
+        "mrr": 0.95,
+        "doc_hit_rate": {
+          "@1": 0.9,
+          "@3": 1.0,
+          "@5": 1.0,
+          "@10": 1.0
+        },
+        "doc_recall": {
+          "@1": 0.85,
+          "@3": 0.95,
+          "@5": 0.95,
+          "@10": 1.0
+        }
+      },
+      "B_Partially_exists": {
+        "n": 10,
+        "precision": {
+          "@1": 1.0,
+          "@3": 0.467,
+          "@5": 0.4,
+          "@10": 0.24
+        },
+        "recall": {
+          "@1": 0.775,
+          "@3": 0.9,
+          "@5": 0.95,
+          "@10": 0.95
+        },
+        "mrr": 1.0,
+        "doc_hit_rate": {
+          "@1": 1.0,
+          "@3": 1.0,
+          "@5": 1.0,
+          "@10": 1.0
+        },
+        "doc_recall": {
+          "@1": 0.875,
+          "@3": 0.95,
+          "@5": 0.95,
+          "@10": 0.95
+        }
+      },
+      "D_Conflicting_info": {
+        "n": 10,
+        "precision": {
+          "@1": 0.8,
+          "@3": 0.733,
+          "@5": 0.6,
+          "@10": 0.45
+        },
+        "recall": {
+          "@1": 0.16,
+          "@3": 0.436,
+          "@5": 0.569,
+          "@10": 0.747
+        },
+        "mrr": 0.883,
+        "doc_hit_rate": {
+          "@1": 0.9,
+          "@3": 1.0,
+          "@5": 1.0,
+          "@10": 1.0
+        },
+        "doc_recall": {
+          "@1": 0.238,
+          "@3": 0.485,
+          "@5": 0.615,
+          "@10": 0.808
+        }
+      }
+    },
+    "C_Does_not_exist": {
+      "n": 10,
+      "near_miss_hit_rate_at_5": 0.8
+    }
+  },
+  "per_question": [
+    {
+      "question_id": "Q01",
+      "category": "A_Answer_exists",
+      "defined": true,
+      "gold_pages_count": 2,
+      "gold_docs": [
+        "D06"
+      ],
+      "first_gold_rank_top10": 1,
+      "mrr": 1.0,
+      "precision": {
+        "@1": 1.0,
+        "@3": 0.333,
+        "@5": 0.4,
+        "@10": 0.3
+      },
+      "recall": {
+        "@1": 0.5,
+        "@3": 0.5,
+        "@5": 1.0,
+        "@10": 1.0
+      },
+      "doc_hit_rate": {
+        "@1": 1.0,
+        "@3": 1.0,
+        "@5": 1.0,
+        "@10": 1.0
+      },
+      "doc_recall": {
+        "@1": 1.0,
+        "@3": 1.0,
+        "@5": 1.0,
+        "@10": 1.0
+      },
+      "missed_gold_docs_at_5": [],
+      "missed_gold_pages_at_5": []
+    },
+    {
+      "question_id": "Q02",
+      "category": "A_Answer_exists",
+      "defined": true,
+      "gold_pages_count": 1,
+      "gold_docs": [
+        "D01"
+      ],
+      "first_gold_rank_top10": 1,
+      "mrr": 1.0,
+      "precision": {
+        "@1": 1.0,
+        "@3": 0.333,
+        "@5": 0.2,
+        "@10": 0.1
+      },
+      "recall": {
+        "@1": 1.0,
+        "@3": 1.0,
+        "@5": 1.0,
+        "@10": 1.0
+      },
+      "doc_hit_rate": {
+        "@1": 1.0,
+        "@3": 1.0,
+        "@5": 1.0,
+        "@10": 1.0
+      },
+      "doc_recall": {
+        "@1": 1.0,
+        "@3": 1.0,
+        "@5": 1.0,
+        "@10": 1.0
+      },
+      "missed_gold_docs_at_5": [],
+      "missed_gold_pages_at_5": []
+    },
+    {
+      "question_id": "Q03",
+      "category": "A_Answer_exists",
+      "defined": true,
+      "gold_pages_count": 1,
+      "gold_docs": [
+        "D02"
+      ],
+      "first_gold_rank_top10": 1,
+      "mrr": 1.0,
+      "precision": {
+        "@1": 1.0,
+        "@3": 0.333,
+        "@5": 0.2,
+        "@10": 0.3
+      },
+      "recall": {
+        "@1": 1.0,
+        "@3": 1.0,
+        "@5": 1.0,
+        "@10": 1.0
+      },
+      "doc_hit_rate": {
+        "@1": 1.0,
+        "@3": 1.0,
+        "@5": 1.0,
+        "@10": 1.0
+      },
+      "doc_recall": {
+        "@1": 1.0,
+        "@3": 1.0,
+        "@5": 1.0,
+        "@10": 1.0
+      },
+      "missed_gold_docs_at_5": [],
+      "missed_gold_pages_at_5": []
+    },
+    {
+      "question_id": "Q04",
+      "category": "A_Answer_exists",
+      "defined": true,
+      "gold_pages_count": 1,
+      "gold_docs": [
+        "D04"
+      ],
+      "first_gold_rank_top10": 1,
+      "mrr": 1.0,
+      "precision": {
+        "@1": 1.0,
+        "@3": 0.333,
+        "@5": 0.4,
+        "@10": 0.2
+      },
+      "recall": {
+        "@1": 1.0,
+        "@3": 1.0,
+        "@5": 1.0,
+        "@10": 1.0
+      },
+      "doc_hit_rate": {
+        "@1": 1.0,
+        "@3": 1.0,
+        "@5": 1.0,
+        "@10": 1.0
+      },
+      "doc_recall": {
+        "@1": 1.0,
+        "@3": 1.0,
+        "@5": 1.0,
+        "@10": 1.0
+      },
+      "missed_gold_docs_at_5": [],
+      "missed_gold_pages_at_5": []
+    },
+    {
+      "question_id": "Q05",
+      "category": "A_Answer_exists",
+      "defined": true,
+      "gold_pages_count": 2,
+      "gold_docs": [
+        "D04",
+        "D11"
+      ],
+      "first_gold_rank_top10": 1,
+      "mrr": 1.0,
+      "precision": {
+        "@1": 1.0,
+        "@3": 0.333,
+        "@5": 0.2,
+        "@10": 0.3
+      },
+      "recall": {
+        "@1": 0.5,
+        "@3": 0.5,
+        "@5": 0.5,
+        "@10": 1.0
+      },
+      "doc_hit_rate": {
+        "@1": 1.0,
+        "@3": 1.0,
+        "@5": 1.0,
+        "@10": 1.0
+      },
+      "doc_recall": {
+        "@1": 0.5,
+        "@3": 0.5,
+        "@5": 0.5,
+        "@10": 1.0
+      },
+      "missed_gold_docs_at_5": [
+        "D04"
+      ],
+      "missed_gold_pages_at_5": [
+        "D04 p6"
+      ]
+    },
+    {
+      "question_id": "Q06",
+      "category": "A_Answer_exists",
+      "defined": true,
+      "gold_pages_count": 1,
+      "gold_docs": [
+        "D12"
+      ],
+      "first_gold_rank_top10": 1,
+      "mrr": 1.0,
+      "precision": {
+        "@1": 1.0,
+        "@3": 1.0,
+        "@5": 0.6,
+        "@10": 0.3
+      },
+      "recall": {
+        "@1": 1.0,
+        "@3": 1.0,
+        "@5": 1.0,
+        "@10": 1.0
+      },
+      "doc_hit_rate": {
+        "@1": 1.0,
+        "@3": 1.0,
+        "@5": 1.0,
+        "@10": 1.0
+      },
+      "doc_recall": {
+        "@1": 1.0,
+        "@3": 1.0,
+        "@5": 1.0,
+        "@10": 1.0
+      },
+      "missed_gold_docs_at_5": [],
+      "missed_gold_pages_at_5": []
+    },
+    {
+      "question_id": "Q07",
+      "category": "A_Answer_exists",
+      "defined": true,
+      "gold_pages_count": 2,
+      "gold_docs": [
+        "D03"
+      ],
+      "first_gold_rank_top10": 1,
+      "mrr": 1.0,
+      "precision": {
+        "@1": 1.0,
+        "@3": 0.667,
+        "@5": 0.6,
+        "@10": 0.3
+      },
+      "recall": {
+        "@1": 0.5,
+        "@3": 1.0,
+        "@5": 1.0,
+        "@10": 1.0
+      },
+      "doc_hit_rate": {
+        "@1": 1.0,
+        "@3": 1.0,
+        "@5": 1.0,
+        "@10": 1.0
+      },
+      "doc_recall": {
+        "@1": 1.0,
+        "@3": 1.0,
+        "@5": 1.0,
+        "@10": 1.0
+      },
+      "missed_gold_docs_at_5": [],
+      "missed_gold_pages_at_5": []
+    },
+    {
+      "question_id": "Q08",
+      "category": "A_Answer_exists",
+      "defined": true,
+      "gold_pages_count": 1,
+      "gold_docs": [
+        "D09"
+      ],
+      "first_gold_rank_top10": 1,
+      "mrr": 1.0,
+      "precision": {
+        "@1": 1.0,
+        "@3": 0.333,
+        "@5": 0.4,
+        "@10": 0.3
+      },
+      "recall": {
+        "@1": 1.0,
+        "@3": 1.0,
+        "@5": 1.0,
+        "@10": 1.0
+      },
+      "doc_hit_rate": {
+        "@1": 1.0,
+        "@3": 1.0,
+        "@5": 1.0,
+        "@10": 1.0
+      },
+      "doc_recall": {
+        "@1": 1.0,
+        "@3": 1.0,
+        "@5": 1.0,
+        "@10": 1.0
+      },
+      "missed_gold_docs_at_5": [],
+      "missed_gold_pages_at_5": []
+    },
+    {
+      "question_id": "Q09",
+      "category": "A_Answer_exists",
+      "defined": true,
+      "gold_pages_count": 1,
+      "gold_docs": [
+        "D08"
+      ],
+      "first_gold_rank_top10": 2,
+      "mrr": 0.5,
+      "precision": {
+        "@1": 0.0,
+        "@3": 0.333,
+        "@5": 0.2,
+        "@10": 0.1
+      },
+      "recall": {
+        "@1": 0.0,
+        "@3": 1.0,
+        "@5": 1.0,
+        "@10": 1.0
+      },
+      "doc_hit_rate": {
+        "@1": 0.0,
+        "@3": 1.0,
+        "@5": 1.0,
+        "@10": 1.0
+      },
+      "doc_recall": {
+        "@1": 0.0,
+        "@3": 1.0,
+        "@5": 1.0,
+        "@10": 1.0
+      },
+      "missed_gold_docs_at_5": [],
+      "missed_gold_pages_at_5": []
+    },
+    {
+      "question_id": "Q10",
+      "category": "A_Answer_exists",
+      "defined": true,
+      "gold_pages_count": 1,
+      "gold_docs": [
+        "D10"
+      ],
+      "first_gold_rank_top10": 1,
+      "mrr": 1.0,
+      "precision": {
+        "@1": 1.0,
+        "@3": 0.333,
+        "@5": 0.2,
+        "@10": 0.1
+      },
+      "recall": {
+        "@1": 1.0,
+        "@3": 1.0,
+        "@5": 1.0,
+        "@10": 1.0
+      },
+      "doc_hit_rate": {
+        "@1": 1.0,
+        "@3": 1.0,
+        "@5": 1.0,
+        "@10": 1.0
+      },
+      "doc_recall": {
+        "@1": 1.0,
+        "@3": 1.0,
+        "@5": 1.0,
+        "@10": 1.0
+      },
+      "missed_gold_docs_at_5": [],
+      "missed_gold_pages_at_5": []
+    },
+    {
+      "question_id": "Q11",
+      "category": "B_Partially_exists",
+      "defined": true,
+      "gold_pages_count": 1,
+      "gold_docs": [
+        "D06"
+      ],
+      "first_gold_rank_top10": 1,
+      "mrr": 1.0,
+      "precision": {
+        "@1": 1.0,
+        "@3": 0.333,
+        "@5": 0.2,
+        "@10": 0.1
+      },
+      "recall": {
+        "@1": 1.0,
+        "@3": 1.0,
+        "@5": 1.0,
+        "@10": 1.0
+      },
+      "doc_hit_rate": {
+        "@1": 1.0,
+        "@3": 1.0,
+        "@5": 1.0,
+        "@10": 1.0
+      },
+      "doc_recall": {
+        "@1": 1.0,
+        "@3": 1.0,
+        "@5": 1.0,
+        "@10": 1.0
+      },
+      "missed_gold_docs_at_5": [],
+      "missed_gold_pages_at_5": []
+    },
+    {
+      "question_id": "Q12",
+      "category": "B_Partially_exists",
+      "defined": true,
+      "gold_pages_count": 1,
+      "gold_docs": [
+        "D04"
+      ],
+      "first_gold_rank_top10": 1,
+      "mrr": 1.0,
+      "precision": {
+        "@1": 1.0,
+        "@3": 0.333,
+        "@5": 0.4,
+        "@10": 0.3
+      },
+      "recall": {
+        "@1": 1.0,
+        "@3": 1.0,
+        "@5": 1.0,
+        "@10": 1.0
+      },
+      "doc_hit_rate": {
+        "@1": 1.0,
+        "@3": 1.0,
+        "@5": 1.0,
+        "@10": 1.0
+      },
+      "doc_recall": {
+        "@1": 1.0,
+        "@3": 1.0,
+        "@5": 1.0,
+        "@10": 1.0
+      },
+      "missed_gold_docs_at_5": [],
+      "missed_gold_pages_at_5": []
+    },
+    {
+      "question_id": "Q13",
+      "category": "B_Partially_exists",
+      "defined": true,
+      "gold_pages_count": 1,
+      "gold_docs": [
+        "D04"
+      ],
+      "first_gold_rank_top10": 1,
+      "mrr": 1.0,
+      "precision": {
+        "@1": 1.0,
+        "@3": 0.333,
+        "@5": 0.2,
+        "@10": 0.2
+      },
+      "recall": {
+        "@1": 1.0,
+        "@3": 1.0,
+        "@5": 1.0,
+        "@10": 1.0
+      },
+      "doc_hit_rate": {
+        "@1": 1.0,
+        "@3": 1.0,
+        "@5": 1.0,
+        "@10": 1.0
+      },
+      "doc_recall": {
+        "@1": 1.0,
+        "@3": 1.0,
+        "@5": 1.0,
+        "@10": 1.0
+      },
+      "missed_gold_docs_at_5": [],
+      "missed_gold_pages_at_5": []
+    },
+    {
+      "question_id": "Q14",
+      "category": "B_Partially_exists",
+      "defined": true,
+      "gold_pages_count": 2,
+      "gold_docs": [
+        "D01",
+        "D06"
+      ],
+      "first_gold_rank_top10": 1,
+      "mrr": 1.0,
+      "precision": {
+        "@1": 1.0,
+        "@3": 0.333,
+        "@5": 0.4,
+        "@10": 0.2
+      },
+      "recall": {
+        "@1": 0.5,
+        "@3": 0.5,
+        "@5": 1.0,
+        "@10": 1.0
+      },
+      "doc_hit_rate": {
+        "@1": 1.0,
+        "@3": 1.0,
+        "@5": 1.0,
+        "@10": 1.0
+      },
+      "doc_recall": {
+        "@1": 0.5,
+        "@3": 1.0,
+        "@5": 1.0,
+        "@10": 1.0
+      },
+      "missed_gold_docs_at_5": [],
+      "missed_gold_pages_at_5": []
+    },
+    {
+      "question_id": "Q15",
+      "category": "B_Partially_exists",
+      "defined": true,
+      "gold_pages_count": 1,
+      "gold_docs": [
+        "D04"
+      ],
+      "first_gold_rank_top10": 1,
+      "mrr": 1.0,
+      "precision": {
+        "@1": 1.0,
+        "@3": 0.667,
+        "@5": 0.4,
+        "@10": 0.2
+      },
+      "recall": {
+        "@1": 1.0,
+        "@3": 1.0,
+        "@5": 1.0,
+        "@10": 1.0
+      },
+      "doc_hit_rate": {
+        "@1": 1.0,
+        "@3": 1.0,
+        "@5": 1.0,
+        "@10": 1.0
+      },
+      "doc_recall": {
+        "@1": 1.0,
+        "@3": 1.0,
+        "@5": 1.0,
+        "@10": 1.0
+      },
+      "missed_gold_docs_at_5": [],
+      "missed_gold_pages_at_5": []
+    },
+    {
+      "question_id": "Q16",
+      "category": "B_Partially_exists",
+      "defined": true,
+      "gold_pages_count": 1,
+      "gold_docs": [
+        "D04"
+      ],
+      "first_gold_rank_top10": 1,
+      "mrr": 1.0,
+      "precision": {
+        "@1": 1.0,
+        "@3": 0.333,
+        "@5": 0.4,
+        "@10": 0.2
+      },
+      "recall": {
+        "@1": 1.0,
+        "@3": 1.0,
+        "@5": 1.0,
+        "@10": 1.0
+      },
+      "doc_hit_rate": {
+        "@1": 1.0,
+        "@3": 1.0,
+        "@5": 1.0,
+        "@10": 1.0
+      },
+      "doc_recall": {
+        "@1": 1.0,
+        "@3": 1.0,
+        "@5": 1.0,
+        "@10": 1.0
+      },
+      "missed_gold_docs_at_5": [],
+      "missed_gold_pages_at_5": [],
+      "first_gold_rank_full_corpus": 1
+    },
+    {
+      "question_id": "Q17",
+      "category": "B_Partially_exists",
+      "defined": true,
+      "gold_pages_count": 4,
+      "gold_docs": [
+        "D02",
+        "D03",
+        "D04",
+        "D08"
+      ],
+      "first_gold_rank_top10": 1,
+      "mrr": 1.0,
+      "precision": {
+        "@1": 1.0,
+        "@3": 0.667,
+        "@5": 0.6,
+        "@10": 0.3
+      },
+      "recall": {
+        "@1": 0.25,
+        "@3": 0.5,
+        "@5": 0.5,
+        "@10": 0.5
+      },
+      "doc_hit_rate": {
+        "@1": 1.0,
+        "@3": 1.0,
+        "@5": 1.0,
+        "@10": 1.0
+      },
+      "doc_recall": {
+        "@1": 0.25,
+        "@3": 0.5,
+        "@5": 0.5,
+        "@10": 0.5
+      },
+      "missed_gold_docs_at_5": [
+        "D04",
+        "D08"
+      ],
+      "missed_gold_pages_at_5": [
+        "D04 p7",
+        "D08 p4"
+      ]
+    },
+    {
+      "question_id": "Q18",
+      "category": "B_Partially_exists",
+      "defined": true,
+      "gold_pages_count": 1,
+      "gold_docs": [
+        "D01"
+      ],
+      "first_gold_rank_top10": 1,
+      "mrr": 1.0,
+      "precision": {
+        "@1": 1.0,
+        "@3": 0.333,
+        "@5": 0.2,
+        "@10": 0.1
+      },
+      "recall": {
+        "@1": 1.0,
+        "@3": 1.0,
+        "@5": 1.0,
+        "@10": 1.0
+      },
+      "doc_hit_rate": {
+        "@1": 1.0,
+        "@3": 1.0,
+        "@5": 1.0,
+        "@10": 1.0
+      },
+      "doc_recall": {
+        "@1": 1.0,
+        "@3": 1.0,
+        "@5": 1.0,
+        "@10": 1.0
+      },
+      "missed_gold_docs_at_5": [],
+      "missed_gold_pages_at_5": []
+    },
+    {
+      "question_id": "Q19",
+      "category": "B_Partially_exists",
+      "defined": true,
+      "gold_pages_count": 2,
+      "gold_docs": [
+        "D07"
+      ],
+      "first_gold_rank_top10": 1,
+      "mrr": 1.0,
+      "precision": {
+        "@1": 1.0,
+        "@3": 0.667,
+        "@5": 0.6,
+        "@10": 0.4
+      },
+      "recall": {
+        "@1": 0.5,
+        "@3": 1.0,
+        "@5": 1.0,
+        "@10": 1.0
+      },
+      "doc_hit_rate": {
+        "@1": 1.0,
+        "@3": 1.0,
+        "@5": 1.0,
+        "@10": 1.0
+      },
+      "doc_recall": {
+        "@1": 1.0,
+        "@3": 1.0,
+        "@5": 1.0,
+        "@10": 1.0
+      },
+      "missed_gold_docs_at_5": [],
+      "missed_gold_pages_at_5": [],
+      "first_gold_rank_full_corpus": 1
+    },
+    {
+      "question_id": "Q20",
+      "category": "B_Partially_exists",
+      "defined": true,
+      "gold_pages_count": 2,
+      "gold_docs": [
+        "D04"
+      ],
+      "first_gold_rank_top10": 1,
+      "mrr": 1.0,
+      "precision": {
+        "@1": 1.0,
+        "@3": 0.667,
+        "@5": 0.6,
+        "@10": 0.4
+      },
+      "recall": {
+        "@1": 0.5,
+        "@3": 1.0,
+        "@5": 1.0,
+        "@10": 1.0
+      },
+      "doc_hit_rate": {
+        "@1": 1.0,
+        "@3": 1.0,
+        "@5": 1.0,
+        "@10": 1.0
+      },
+      "doc_recall": {
+        "@1": 1.0,
+        "@3": 1.0,
+        "@5": 1.0,
+        "@10": 1.0
+      },
+      "missed_gold_docs_at_5": [],
+      "missed_gold_pages_at_5": []
+    },
+    {
+      "question_id": "Q21",
+      "category": "C_Does_not_exist",
+      "defined": false,
+      "near_miss_pages_count": 2,
+      "near_miss_hit_at_5": 1.0
+    },
+    {
+      "question_id": "Q22",
+      "category": "C_Does_not_exist",
+      "defined": false,
+      "near_miss_pages_count": 3,
+      "near_miss_hit_at_5": 1.0
+    },
+    {
+      "question_id": "Q23",
+      "category": "C_Does_not_exist",
+      "defined": false,
+      "near_miss_pages_count": 1,
+      "near_miss_hit_at_5": 1.0
+    },
+    {
+      "question_id": "Q24",
+      "category": "C_Does_not_exist",
+      "defined": false,
+      "near_miss_pages_count": 2,
+      "near_miss_hit_at_5": 0.0
+    },
+    {
+      "question_id": "Q25",
+      "category": "C_Does_not_exist",
+      "defined": false,
+      "near_miss_pages_count": 1,
+      "near_miss_hit_at_5": 1.0
+    },
+    {
+      "question_id": "Q26",
+      "category": "C_Does_not_exist",
+      "defined": false,
+      "near_miss_pages_count": 3,
+      "near_miss_hit_at_5": 1.0
+    },
+    {
+      "question_id": "Q27",
+      "category": "C_Does_not_exist",
+      "defined": false,
+      "near_miss_pages_count": 3,
+      "near_miss_hit_at_5": 1.0
+    },
+    {
+      "question_id": "Q28",
+      "category": "C_Does_not_exist",
+      "defined": false,
+      "near_miss_pages_count": 0,
+      "near_miss_hit_at_5": 0.0
+    },
+    {
+      "question_id": "Q29",
+      "category": "C_Does_not_exist",
+      "defined": false,
+      "near_miss_pages_count": 3,
+      "near_miss_hit_at_5": 1.0
+    },
+    {
+      "question_id": "Q30",
+      "category": "C_Does_not_exist",
+      "defined": false,
+      "near_miss_pages_count": 1,
+      "near_miss_hit_at_5": 1.0
+    },
+    {
+      "question_id": "Q31",
+      "category": "D_Conflicting_info",
+      "defined": true,
+      "gold_pages_count": 8,
+      "gold_docs": [
+        "D01",
+        "D04",
+        "D06",
+        "D08",
+        "D09",
+        "D11",
+        "D12"
+      ],
+      "first_gold_rank_top10": 1,
+      "mrr": 1.0,
+      "precision": {
+        "@1": 1.0,
+        "@3": 1.0,
+        "@5": 0.8,
+        "@10": 0.5
+      },
+      "recall": {
+        "@1": 0.125,
+        "@3": 0.375,
+        "@5": 0.5,
+        "@10": 0.625
+      },
+      "doc_hit_rate": {
+        "@1": 1.0,
+        "@3": 1.0,
+        "@5": 1.0,
+        "@10": 1.0
+      },
+      "doc_recall": {
+        "@1": 0.143,
+        "@3": 0.429,
+        "@5": 0.571,
+        "@10": 0.714
+      },
+      "missed_gold_docs_at_5": [
+        "D04",
+        "D08",
+        "D12"
+      ],
+      "missed_gold_pages_at_5": [
+        "D04 p6",
+        "D06 p3",
+        "D08 p4",
+        "D12 p1"
+      ]
+    },
+    {
+      "question_id": "Q32",
+      "category": "D_Conflicting_info",
+      "defined": true,
+      "gold_pages_count": 6,
+      "gold_docs": [
+        "D09",
+        "D10",
+        "D11",
+        "D12"
+      ],
+      "first_gold_rank_top10": 1,
+      "mrr": 1.0,
+      "precision": {
+        "@1": 1.0,
+        "@3": 1.0,
+        "@5": 0.8,
+        "@10": 0.8
+      },
+      "recall": {
+        "@1": 0.167,
+        "@3": 0.5,
+        "@5": 0.667,
+        "@10": 1.0
+      },
+      "doc_hit_rate": {
+        "@1": 1.0,
+        "@3": 1.0,
+        "@5": 1.0,
+        "@10": 1.0
+      },
+      "doc_recall": {
+        "@1": 0.25,
+        "@3": 0.5,
+        "@5": 0.75,
+        "@10": 1.0
+      },
+      "missed_gold_docs_at_5": [
+        "D10"
+      ],
+      "missed_gold_pages_at_5": [
+        "D10 p2",
+        "D11 p19"
+      ]
+    },
+    {
+      "question_id": "Q33",
+      "category": "D_Conflicting_info",
+      "defined": true,
+      "gold_pages_count": 3,
+      "gold_docs": [
+        "D04",
+        "D05",
+        "D08"
+      ],
+      "first_gold_rank_top10": 2,
+      "mrr": 0.5,
+      "precision": {
+        "@1": 0.0,
+        "@3": 0.667,
+        "@5": 0.6,
+        "@10": 0.4
+      },
+      "recall": {
+        "@1": 0.0,
+        "@3": 0.667,
+        "@5": 0.667,
+        "@10": 1.0
+      },
+      "doc_hit_rate": {
+        "@1": 0.0,
+        "@3": 1.0,
+        "@5": 1.0,
+        "@10": 1.0
+      },
+      "doc_recall": {
+        "@1": 0.0,
+        "@3": 0.667,
+        "@5": 0.667,
+        "@10": 1.0
+      },
+      "missed_gold_docs_at_5": [
+        "D05"
+      ],
+      "missed_gold_pages_at_5": [
+        "D05 p2"
+      ]
+    },
+    {
+      "question_id": "Q34",
+      "category": "D_Conflicting_info",
+      "defined": true,
+      "gold_pages_count": 5,
+      "gold_docs": [
+        "D02",
+        "D03",
+        "D07"
+      ],
+      "first_gold_rank_top10": 1,
+      "mrr": 1.0,
+      "precision": {
+        "@1": 1.0,
+        "@3": 1.0,
+        "@5": 0.6,
+        "@10": 0.4
+      },
+      "recall": {
+        "@1": 0.2,
+        "@3": 0.6,
+        "@5": 0.6,
+        "@10": 0.8
+      },
+      "doc_hit_rate": {
+        "@1": 1.0,
+        "@3": 1.0,
+        "@5": 1.0,
+        "@10": 1.0
+      },
+      "doc_recall": {
+        "@1": 0.333,
+        "@3": 0.667,
+        "@5": 0.667,
+        "@10": 1.0
+      },
+      "missed_gold_docs_at_5": [
+        "D07"
+      ],
+      "missed_gold_pages_at_5": [
+        "D07 p1",
+        "D07 p3"
+      ]
+    },
+    {
+      "question_id": "Q35",
+      "category": "D_Conflicting_info",
+      "defined": true,
+      "gold_pages_count": 3,
+      "gold_docs": [
+        "D02",
+        "D03",
+        "D04"
+      ],
+      "first_gold_rank_top10": 3,
+      "mrr": 0.333,
+      "precision": {
+        "@1": 0.0,
+        "@3": 0.333,
+        "@5": 0.4,
+        "@10": 0.5
+      },
+      "recall": {
+        "@1": 0.0,
+        "@3": 0.333,
+        "@5": 0.667,
+        "@10": 1.0
+      },
+      "doc_hit_rate": {
+        "@1": 1.0,
+        "@3": 1.0,
+        "@5": 1.0,
+        "@10": 1.0
+      },
+      "doc_recall": {
+        "@1": 0.333,
+        "@3": 0.333,
+        "@5": 0.667,
+        "@10": 1.0
+      },
+      "missed_gold_docs_at_5": [
+        "D04"
+      ],
+      "missed_gold_pages_at_5": [
+        "D04 p5"
+      ]
+    },
+    {
+      "question_id": "Q36",
+      "category": "D_Conflicting_info",
+      "defined": true,
+      "gold_pages_count": 3,
+      "gold_docs": [
+        "D02",
+        "D04",
+        "D08"
+      ],
+      "first_gold_rank_top10": 1,
+      "mrr": 1.0,
+      "precision": {
+        "@1": 1.0,
+        "@3": 0.667,
+        "@5": 0.6,
+        "@10": 0.3
+      },
+      "recall": {
+        "@1": 0.333,
+        "@3": 0.333,
+        "@5": 0.667,
+        "@10": 0.667
+      },
+      "doc_hit_rate": {
+        "@1": 1.0,
+        "@3": 1.0,
+        "@5": 1.0,
+        "@10": 1.0
+      },
+      "doc_recall": {
+        "@1": 0.333,
+        "@3": 0.333,
+        "@5": 0.667,
+        "@10": 0.667
+      },
+      "missed_gold_docs_at_5": [
+        "D02"
+      ],
+      "missed_gold_pages_at_5": [
+        "D02 p2"
+      ]
+    },
+    {
+      "question_id": "Q37",
+      "category": "D_Conflicting_info",
+      "defined": true,
+      "gold_pages_count": 8,
+      "gold_docs": [
+        "D02",
+        "D03",
+        "D04",
+        "D07"
+      ],
+      "first_gold_rank_top10": 1,
+      "mrr": 1.0,
+      "precision": {
+        "@1": 1.0,
+        "@3": 0.667,
+        "@5": 0.8,
+        "@10": 0.6
+      },
+      "recall": {
+        "@1": 0.125,
+        "@3": 0.25,
+        "@5": 0.625,
+        "@10": 0.625
+      },
+      "doc_hit_rate": {
+        "@1": 1.0,
+        "@3": 1.0,
+        "@5": 1.0,
+        "@10": 1.0
+      },
+      "doc_recall": {
+        "@1": 0.25,
+        "@3": 0.25,
+        "@5": 0.5,
+        "@10": 0.5
+      },
+      "missed_gold_docs_at_5": [
+        "D04",
+        "D07"
+      ],
+      "missed_gold_pages_at_5": [
+        "D04 p4",
+        "D04 p5",
+        "D07 p1"
+      ]
+    },
+    {
+      "question_id": "Q38",
+      "category": "D_Conflicting_info",
+      "defined": true,
+      "gold_pages_count": 5,
+      "gold_docs": [
+        "D02",
+        "D03",
+        "D04",
+        "D05",
+        "D08"
+      ],
+      "first_gold_rank_top10": 1,
+      "mrr": 1.0,
+      "precision": {
+        "@1": 1.0,
+        "@3": 0.667,
+        "@5": 0.6,
+        "@10": 0.3
+      },
+      "recall": {
+        "@1": 0.2,
+        "@3": 0.4,
+        "@5": 0.4,
+        "@10": 0.4
+      },
+      "doc_hit_rate": {
+        "@1": 1.0,
+        "@3": 1.0,
+        "@5": 1.0,
+        "@10": 1.0
+      },
+      "doc_recall": {
+        "@1": 0.2,
+        "@3": 0.4,
+        "@5": 0.4,
+        "@10": 0.4
+      },
+      "missed_gold_docs_at_5": [
+        "D04",
+        "D05",
+        "D08"
+      ],
+      "missed_gold_pages_at_5": [
+        "D04 p7",
+        "D05 p2",
+        "D08 p4"
+      ]
+    },
+    {
+      "question_id": "Q39",
+      "category": "D_Conflicting_info",
+      "defined": true,
+      "gold_pages_count": 5,
+      "gold_docs": [
+        "D06",
+        "D09",
+        "D10",
+        "D11",
+        "D12"
+      ],
+      "first_gold_rank_top10": 1,
+      "mrr": 1.0,
+      "precision": {
+        "@1": 1.0,
+        "@3": 0.667,
+        "@5": 0.4,
+        "@10": 0.4
+      },
+      "recall": {
+        "@1": 0.2,
+        "@3": 0.4,
+        "@5": 0.4,
+        "@10": 0.6
+      },
+      "doc_hit_rate": {
+        "@1": 1.0,
+        "@3": 1.0,
+        "@5": 1.0,
+        "@10": 1.0
+      },
+      "doc_recall": {
+        "@1": 0.2,
+        "@3": 0.6,
+        "@5": 0.6,
+        "@10": 0.8
+      },
+      "missed_gold_docs_at_5": [
+        "D09",
+        "D12"
+      ],
+      "missed_gold_pages_at_5": [
+        "D09 p1",
+        "D11 p17",
+        "D12 p1"
+      ]
+    },
+    {
+      "question_id": "Q40",
+      "category": "D_Conflicting_info",
+      "defined": true,
+      "gold_pages_count": 4,
+      "gold_docs": [
+        "D09",
+        "D11",
+        "D12"
+      ],
+      "first_gold_rank_top10": 1,
+      "mrr": 1.0,
+      "precision": {
+        "@1": 1.0,
+        "@3": 0.667,
+        "@5": 0.4,
+        "@10": 0.3
+      },
+      "recall": {
+        "@1": 0.25,
+        "@3": 0.5,
+        "@5": 0.5,
+        "@10": 0.75
+      },
+      "doc_hit_rate": {
+        "@1": 1.0,
+        "@3": 1.0,
+        "@5": 1.0,
+        "@10": 1.0
+      },
+      "doc_recall": {
+        "@1": 0.333,
+        "@3": 0.667,
+        "@5": 0.667,
+        "@10": 1.0
+      },
+      "missed_gold_docs_at_5": [
+        "D09"
+      ],
+      "missed_gold_pages_at_5": [
+        "D09 p3",
+        "D11 p17"
+      ]
+    }
+  ]
+}

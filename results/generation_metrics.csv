@@ -1,0 +1,6 @@
+group,n,faithfulness_mean,correctness_mean,correctness_eq_1_count,correctness_eq_1_rate,hallucination_present_count,hallucination_rate_present,hallucination_flag_count,hallucination_rate_flag,behavior_ok_count,behavior_ok_rate,context_relevance_p5,citations_valid,citations_total,citation_validity_rate,abstention_rate,numeric_recall_heuristic
+A_Answer_exists,10,1.0,0.95,9,0.9,0,0.0,0,0.0,10,1.0,0.34,22,22,1.0,,0.873
+B_Partially_exists,10,1.0,0.85,7,0.7,0,0.0,0,0.0,10,1.0,0.4,31,31,1.0,,0.84
+C_Does_not_exist,10,1.0,1.0,10,1.0,0,0.0,0,0.0,10,1.0,,8,9,0.889,1.0,
+D_Conflicting_info,10,1.0,0.55,1,0.1,0,0.0,1,0.1,8,0.8,0.6,68,68,1.0,,0.553
+overall,40,1.0,0.8375,27,0.675,0,0.0,1,0.025,38,0.95,0.447,129,130,0.992,,0.756

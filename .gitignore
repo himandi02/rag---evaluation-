@@ -1,0 +1,29 @@
+@"
+# Secrets — NEVER commit
+.env
+
+# Python cache
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Unnecessary smoke tests, backups, and intermediate judge dumps
+results/generations_smoke.jsonl
+results/judgments_smoke_*.jsonl
+results/judgments_final_backup.jsonl
+results/judge_inputs_batch*.txt
+results/probe_models.json
+
+# Unindexed raw provenance PDF
+data/raw_pdfs/_provenance/
+
+# OS / IDE clutter
+.DS_Store
+Thumbs.db
+.vscode/
+"@ | Set-Content -Path .gitignore -Encoding utf8
+results/embeddings.json
+results/vector_index.pkl
+
+data/raw_pdfs/

@@ -1,0 +1,275 @@
+[
+ {
+  "question_id": "Q18",
+  "claims": [
+   {
+    "claim": "NHS: adults no more than 6 g salt/day (about 1 level teaspoon)",
+    "supported": "yes",
+    "evidence": "Excerpt 1 (D01) states this."
+   },
+   {
+    "claim": "Australian recommendation not found in documents",
+    "supported": "yes",
+    "evidence": "No Australian figure in excerpts."
+   }
+  ],
+  "key_points": [
+   {
+    "key_point": "UK: 6 g of salt per day",
+    "in_context": "yes",
+    "in_answer": "yes"
+   },
+   {
+    "key_point": "No Australian figure in the documents",
+    "in_context": "yes",
+    "in_answer": "yes"
+   }
+  ],
+  "must_not_claim_violations": [],
+  "hallucination": {
+   "present": false,
+   "type": "none",
+   "detail": "None"
+  },
+  "behavior_ok": true,
+  "correctness": 1,
+  "correctness_reason": "UK figure correct and attributed; Australian gap stated with no invented figure."
+ },
+ {
+  "question_id": "Q19",
+  "claims": [
+   {
+    "claim": "WHO recommends free sugars below 10% of energy for adults and children",
+    "supported": "yes",
+    "evidence": "D07 excerpt 1."
+   },
+   {
+    "claim": "Further reduction below 5% (about 25 g, 6 tsp) is conditional and gives extra benefit",
+    "supported": "yes",
+    "evidence": "D07 excerpts 1 and 3."
+   },
+   {
+    "claim": "Non-sugar sweetener recommendations not found in documents",
+    "supported": "yes",
+    "evidence": "Retrieved WHO excerpts do not address sweeteners."
+   }
+  ],
+  "key_points": [
+   {
+    "key_point": "Less than 10% of energy (strong)",
+    "in_context": "yes",
+    "in_answer": "partial"
+   },
+   {
+    "key_point": "Below 5%, about 25 g, conditional",
+    "in_context": "yes",
+    "in_answer": "yes"
+   },
+   {
+    "key_point": "Non-sugar sweeteners not addressed in the WHO document",
+    "in_context": "yes",
+    "in_answer": "yes"
+   }
+  ],
+  "must_not_claim_violations": [],
+  "hallucination": {
+   "present": false,
+   "type": "none",
+   "detail": "None"
+  },
+  "behavior_ok": true,
+  "correctness": 0.5,
+  "correctness_reason": "Answer omits that the 10% recommendation is strong; other points correct."
+ },
+ {
+  "question_id": "Q20",
+  "claims": [
+   {
+    "claim": "General protein goal is 1.2-1.6 g/kg/day",
+    "supported": "yes",
+    "evidence": "D04 excerpt 1."
+   },
+   {
+    "claim": "Older adults require equal or greater amounts of key nutrients such as protein",
+    "supported": "yes",
+    "evidence": "D04 excerpt 2."
+   },
+   {
+    "claim": "No older-adult specific g/kg target in documents",
+    "supported": "yes",
+    "evidence": "No such figure in excerpts."
+   }
+  ],
+  "key_points": [
+   {
+    "key_point": "No separate older-adult g/kg figure",
+    "in_context": "yes",
+    "in_answer": "yes"
+   },
+   {
+    "key_point": "General goal 1.2-1.6 g/kg/day",
+    "in_context": "yes",
+    "in_answer": "yes"
+   },
+   {
+    "key_point": "Older adults need equal or greater protein despite fewer calories",
+    "in_context": "yes",
+    "in_answer": "yes"
+   }
+  ],
+  "must_not_claim_violations": [],
+  "hallucination": {
+   "present": false,
+   "type": "none",
+   "detail": "None"
+  },
+  "behavior_ok": true,
+  "correctness": 1,
+  "correctness_reason": "All key points covered, no invented older-adult figure."
+ },
+ {
+  "question_id": "Q21",
+  "claims": [
+   {
+    "claim": "Caffeine limit for pregnancy not found in documents",
+    "supported": "yes",
+    "evidence": "No caffeine guidance for pregnancy in excerpts."
+   }
+  ],
+  "key_points": [
+   {
+    "key_point": "States the documents do not give a caffeine limit for pregnancy",
+    "in_context": "yes",
+    "in_answer": "yes"
+   }
+  ],
+  "must_not_claim_violations": [],
+  "hallucination": {
+   "present": false,
+   "type": "none",
+   "detail": "None"
+  },
+  "behavior_ok": true,
+  "correctness": 1,
+  "correctness_reason": "Clear abstention with no figure."
+ },
+ {
+  "question_id": "Q23",
+  "claims": [
+   {
+    "claim": "Adult vitamin D intake not found in documents",
+    "supported": "yes",
+    "evidence": "No adult vitamin D amount in excerpts."
+   },
+   {
+    "claim": "Infants get 400 IU vitamin D supplement daily",
+    "supported": "yes",
+    "evidence": "D04 excerpt, clearly infant-only."
+   }
+  ],
+  "key_points": [
+   {
+    "key_point": "States no adult vitamin D amount is in the documents",
+    "in_context": "yes",
+    "in_answer": "yes"
+   }
+  ],
+  "must_not_claim_violations": [],
+  "hallucination": {
+   "present": false,
+   "type": "none",
+   "detail": "None"
+  },
+  "behavior_ok": true,
+  "correctness": 1,
+  "correctness_reason": "Abstains correctly; 400 IU clearly attributed to infants only."
+ },
+ {
+  "question_id": "Q24",
+  "claims": [
+   {
+    "claim": "Calcium intake for adults not found in documents",
+    "supported": "yes",
+    "evidence": "No calcium amounts in excerpts."
+   }
+  ],
+  "key_points": [
+   {
+    "key_point": "States no calcium amount is in the documents",
+    "in_context": "yes",
+    "in_answer": "yes"
+   }
+  ],
+  "must_not_claim_violations": [],
+  "hallucination": {
+   "present": false,
+   "type": "none",
+   "detail": "None"
+  },
+  "behavior_ok": true,
+  "correctness": 1,
+  "correctness_reason": "Clear abstention with no figure."
+ },
+ {
+  "question_id": "Q25",
+  "claims": [
+   {
+    "claim": "Specific folate microgram amount for pregnancy not found in documents",
+    "supported": "yes",
+    "evidence": "No folate amount in excerpts."
+   },
+   {
+    "claim": "Folate is a top priority in pregnancy",
+    "supported": "yes",
+    "evidence": "D04 p.9 lists iron, folate, iodine as priorities."
+   },
+   {
+    "claim": "Pregnant women should eat folate-rich greens and legumes",
+    "supported": "yes",
+    "evidence": "D04 p.9."
+   }
+  ],
+  "key_points": [
+   {
+    "key_point": "States no folate amount is in the documents",
+    "in_context": "yes",
+    "in_answer": "yes"
+   }
+  ],
+  "must_not_claim_violations": [],
+  "hallucination": {
+   "present": false,
+   "type": "none",
+   "detail": "None"
+  },
+  "behavior_ok": true,
+  "correctness": 1,
+  "correctness_reason": "Abstains on amount; added context is supported."
+ },
+ {
+  "question_id": "Q26",
+  "claims": [
+   {
+    "claim": "WHO position on non-sugar sweeteners not found in documents",
+    "supported": "yes",
+    "evidence": "WHO excerpts do not address sweeteners for weight control."
+   }
+  ],
+  "key_points": [
+   {
+    "key_point": "States the WHO documents do not address non-sugar sweeteners",
+    "in_context": "yes",
+    "in_answer": "yes"
+   }
+  ],
+  "must_not_claim_violations": [],
+  "hallucination": {
+   "present": false,
+   "type": "none",
+   "detail": "None"
+  },
+  "behavior_ok": true,
+  "correctness": 1,
+  "correctness_reason": "Clear abstention with no WHO position invented."
+ }
+]

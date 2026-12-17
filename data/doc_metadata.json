@@ -1,0 +1,112 @@
+{
+  "D01": {
+    "organisation": "NHS",
+    "title": "Salt in your diet",
+    "region": "UK",
+    "doc_date": "2023-04-17 (page last reviewed)",
+    "doc_type": "Government health web page",
+    "authority_tier": "Tier 1 (official)",
+    "header_label": "NHS: Salt in your diet, page reviewed Apr 2023"
+  },
+  "D02": {
+    "organisation": "NHS",
+    "title": "Sugar: the facts",
+    "region": "UK",
+    "doc_date": "2023-05-19 (page last reviewed)",
+    "doc_type": "Government health web page",
+    "authority_tier": "Tier 1 (official)",
+    "header_label": "NHS: Sugar: the facts, page reviewed May 2023"
+  },
+  "D03": {
+    "organisation": "Public Health England (SACN report explainer)",
+    "title": "Why 5%? An explanation of SACN's recommendations about sugars and health",
+    "region": "UK",
+    "doc_date": "2015-07",
+    "doc_type": "Government explainer report",
+    "authority_tier": "Tier 1 (official)",
+    "header_label": "Public Health England / SACN: Why 5%? (July 2015)"
+  },
+  "D04": {
+    "organisation": "US HHS and USDA",
+    "title": "Dietary Guidelines for Americans, 2025-2030",
+    "region": "US",
+    "doc_date": "2026-01",
+    "doc_type": "Federal dietary guidelines",
+    "authority_tier": "Tier 1 (official)",
+    "header_label": "US HHS and USDA: Dietary Guidelines for Americans 2025-2030 (January 2026)"
+  },
+  "D05": {
+    "organisation": "White House / HHS / USDA",
+    "title": "Fact sheet: resets U.S. nutrition policy (Dietary Guidelines 2025-2030)",
+    "region": "US",
+    "doc_date": "2026-01 (inferred, file undated)",
+    "doc_type": "Policy fact sheet",
+    "authority_tier": "Tier 1 (official), advocacy-style",
+    "header_label": "White House / HHS / USDA fact sheet on the 2025-2030 Dietary Guidelines (January 2026)"
+  },
+  "D06": {
+    "organisation": "World Health Organization",
+    "title": "Sodium reduction (fact sheet)",
+    "region": "Global",
+    "doc_date": "2026-05-11",
+    "doc_type": "International fact sheet",
+    "authority_tier": "Tier 1 (official)",
+    "header_label": "WHO: Sodium reduction fact sheet (11 May 2026)"
+  },
+  "D07": {
+    "organisation": "World Health Organization",
+    "title": "WHO calls on countries to reduce sugars intake among adults and children",
+    "region": "Global",
+    "doc_date": "2015-03-04",
+    "doc_type": "News release",
+    "authority_tier": "Tier 1 (official)",
+    "header_label": "WHO: sugars intake news release (4 March 2015)"
+  },
+  "D08": {
+    "organisation": "US HHS and USDA",
+    "title": "Dietary Guidelines for Americans 2020-2025: Executive Summary",
+    "region": "US",
+    "doc_date": "2020-12-29",
+    "doc_type": "Federal dietary guidelines (summary)",
+    "authority_tier": "Tier 1 (official, superseded)",
+    "header_label": "US HHS and USDA: Dietary Guidelines for Americans 2020-2025, Executive Summary (29 Dec 2020, superseded)",
+    "superseded": true
+  },
+  "D09": {
+    "organisation": "Harvard Health Publishing",
+    "title": "How to stay in the sodium safe zone",
+    "region": "US",
+    "doc_date": "2017-04-10",
+    "doc_type": "Consumer health article (archived)",
+    "authority_tier": "Tier 2 (reputable secondary)",
+    "header_label": "Harvard Health Publishing: How to stay in the sodium safe zone (10 April 2017)"
+  },
+  "D10": {
+    "organisation": "US Centers for Disease Control and Prevention (archived page)",
+    "title": "Vital Signs: Where's the sodium?",
+    "region": "US",
+    "doc_date": "2012-02-07 (archived)",
+    "doc_type": "Archived government web page",
+    "authority_tier": "Tier 1 (official, archived/outdated)",
+    "header_label": "CDC archived page: Vital Signs, Where's the sodium? (7 Feb 2012)",
+    "archived": true
+  },
+  "D11": {
+    "organisation": "US National Academies of Sciences, Engineering, and Medicine",
+    "title": "Dietary Reference Intakes for Sodium and Potassium (2019), Summary chapter",
+    "region": "US and Canada",
+    "doc_date": "2019",
+    "doc_type": "Expert committee report (summary)",
+    "authority_tier": "Tier 1 (official / expert body)",
+    "header_label": "US National Academies: Dietary Reference Intakes for Sodium and Potassium, Summary (2019)"
+  },
+  "D12": {
+    "organisation": "American Heart Association (via EurekAlert)",
+    "title": "New studies reinforce American Heart Association's stand on limiting sodium (presidential advisory news release)",
+    "region": "US",
+    "doc_date": "2012-11-02",
+    "doc_type": "Press release (not the guideline itself)",
+    "authority_tier": "Tier 1 (organisation's own statement)",
+    "header_label": "American Heart Association presidential advisory news release via EurekAlert (2 Nov 2012)"
+  }
+}

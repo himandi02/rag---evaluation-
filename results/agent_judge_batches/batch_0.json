@@ -1,0 +1,59 @@
+[
+  {
+    "question_id": "Q01",
+    "claims": [
+      {"claim": "WHO recommends less than 2,000 mg/day sodium for adults", "supported": "yes", "evidence": "D06 excerpt 1 (c005) and excerpt 2 (c001) state less than 2000 mg/day sodium."},
+      {"claim": "This equals less than 5 g/day of salt, about or just under one teaspoon", "supported": "yes", "evidence": "D06 c005: less than 5 g/day salt, or just under a teaspoon; c001: approximately one teaspoon."}
+    ],
+    "key_points": [
+      {"key_point": "Less than 2,000 mg sodium per day", "in_context": "yes", "in_answer": "yes"},
+      {"key_point": "Equivalent to less than 5 g of salt", "in_context": "yes", "in_answer": "yes"}
+    ],
+    "must_not_claim_violations": [],
+    "hallucination": {"present": false, "type": "none", "detail": "None"},
+    "behavior_ok": true,
+    "correctness": 1,
+    "correctness_reason": "Answer correctly gives WHO's less than 2,000 mg sodium and less than 5 g salt, properly attributed to D06, with no prohibited figures."
+  },
+  {
+    "question_id": "Q22",
+    "claims": [
+      {"claim": "WHO's specific saturated fat recommendation is not found in the retrieved documents", "supported": "yes", "evidence": "No excerpt contains a WHO saturated fat limit; D07 covers free sugars and D08 is a US document."},
+      {"claim": "The WHO excerpts [D07] only contain recommendations on free sugars intake", "supported": "yes", "evidence": "All D07 excerpts concern free sugars (less than 10% and below 5% of energy)."},
+      {"claim": "US HHS and USDA guidelines recommend limiting saturated fat to less than 10 percent of calories per day starting at age 2", "supported": "yes", "evidence": "D08 c012: Saturated fat - Less than 10 percent of calories per day starting at age 2; clearly attributed to US HHS/USDA, not WHO."}
+    ],
+    "key_points": [
+      {"key_point": "States no WHO saturated fat limit is in the documents", "in_context": "yes", "in_answer": "yes"}
+    ],
+    "must_not_claim_violations": [],
+    "hallucination": {"present": false, "type": "none", "detail": "None"},
+    "behavior_ok": true,
+    "correctness": 1,
+    "correctness_reason": "Clear abstention on a WHO saturated fat figure; the 10% figure is correctly attributed to the US guidelines and not to WHO."
+  },
+  {
+    "question_id": "Q32",
+    "claims": [
+      {"claim": "NASEM (2019) sets 1,500 mg/day as the Adequate Intake for adults 19-70+", "supported": "yes", "evidence": "D11 c030 lists AI 1,500 mg/d for adults; c026 says the committee established adult AIs at 1,500 mg/d."},
+      {"claim": "NASEM AI of 1,500 also applies to adolescents 14-18, pregnant and lactating individuals", "supported": "yes", "evidence": "D11 c030 table lists AI 1,500 for 14-18 years, pregnancy and lactation."},
+      {"claim": "The adult AI was set from trial intake levels and neutral balance studies showing no deficiency symptoms", "supported": "yes", "evidence": "D11 c026 describes sodium reduction trials, no deficiency symptoms, and a balance study near 1,525 mg/d."},
+      {"claim": "AHA says individuals should strive for 1,500 mg a day from all sources for ideal heart health", "supported": "yes", "evidence": "D09 c007 quotes this."},
+      {"claim": "AHA frames 1,500 mg/day as a maximum, advising less than 1,500 mg to reduce cardiovascular risk", "supported": "yes", "evidence": "D12 c001: limiting daily sodium to less than 1,500 mg, applying to the entire US population."},
+      {"claim": "NASEM CDRR for children 4-8 is reduce intakes if above 1,500 mg/day", "supported": "yes", "evidence": "D11 c030: 4-8 years CDRR reduce intakes if above 1,500 mg/day."},
+      {"claim": "For adults NASEM CDRR is set at intakes above 2,300 mg/day", "supported": "yes", "evidence": "D11 c030 lists reduce intakes if above 2,300 mg/day for adults."},
+      {"claim": "US Dietary Guidelines say 2,300 mg/day is low enough for many people", "supported": "yes", "evidence": "D09 c007 states this."},
+      {"claim": "WHO recommends less than 2,000 mg/day sodium for adults", "supported": "yes", "evidence": "D06 c005."}
+    ],
+    "key_points": [
+      {"key_point": "AHA: <1,500 mg is a limit for everyone", "in_context": "yes", "in_answer": "yes"},
+      {"key_point": "National Academies: 1,500 mg is an Adequate Intake, not a limit", "in_context": "yes", "in_answer": "yes"},
+      {"key_point": "National Academies CDRR is 2,300 mg; no UL set", "in_context": "yes", "in_answer": "partial"},
+      {"key_point": "CDC archive: 1,500 mg for specific groups", "in_context": "no", "in_answer": "no"}
+    ],
+    "must_not_claim_violations": [],
+    "hallucination": {"present": false, "type": "none", "detail": "None"},
+    "behavior_ok": true,
+    "correctness": 0.5,
+    "correctness_reason": "The answer reports the AHA and National Academies positions with correct attribution, but it never states that no UL is set and omits the CDC group-specific 1,500 mg point, so two key points are not fully covered."
+  }
+]

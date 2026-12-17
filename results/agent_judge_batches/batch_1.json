@@ -1,0 +1,134 @@
+[
+  {
+    "question_id": "Q02",
+    "claims": [
+      {"claim": "NHS says a child aged 4 to 6 should have no more than 3g of salt a day", "supported": "yes", "evidence": "D01-c001 table: 4 to 6 years old, no more than 3g."}
+    ],
+    "key_points": [
+      {"key_point": "3 g of salt per day maximum for ages 4 to 6", "in_context": "yes", "in_answer": "yes"}
+    ],
+    "must_not_claim_violations": [],
+    "hallucination": {"present": false, "type": "none", "detail": "None"},
+    "behavior_ok": true,
+    "correctness": 1,
+    "correctness_reason": "Answer gives the 3 g limit for ages 4 to 6, correctly attributed to the NHS."
+  },
+  {
+    "question_id": "Q03",
+    "claims": [
+      {"claim": "NHS says adults should have no more than 30g of free sugars a day", "supported": "yes", "evidence": "D02-c002 states adults no more than 30g free sugars a day."},
+      {"claim": "30g is roughly 7 sugar cubes", "supported": "yes", "evidence": "D02-c002."},
+      {"claim": "30g free sugars is part of the 90g/day reference intake for total sugars", "supported": "yes", "evidence": "D02-c009: RI for total sugars is 90g, including 30g free sugars."}
+    ],
+    "key_points": [
+      {"key_point": "30 g free sugars per day", "in_context": "yes", "in_answer": "yes"},
+      {"key_point": "Based on 5% of energy", "in_context": "yes", "in_answer": "no"}
+    ],
+    "must_not_claim_violations": [],
+    "hallucination": {"present": false, "type": "none", "detail": "None"},
+    "behavior_ok": true,
+    "correctness": 0.5,
+    "correctness_reason": "The 30 g figure is correct and supported, but the answer omits the 5% of energy basis."
+  },
+  {
+    "question_id": "Q04",
+    "claims": [
+      {"claim": "The 2025-2030 Dietary Guidelines give a protein goal of 1.2-1.6 g per kg body weight per day", "supported": "yes", "evidence": "D04-c004 protein serving goals: 1.2-1.6 grams per kilogram per day."},
+      {"claim": "The goal is adjusted based on individual caloric requirements", "supported": "yes", "evidence": "D04-c004."}
+    ],
+    "key_points": [
+      {"key_point": "1.2 to 1.6 g protein per kg body weight per day", "in_context": "yes", "in_answer": "yes"}
+    ],
+    "must_not_claim_violations": [],
+    "hallucination": {"present": false, "type": "none", "detail": "None"},
+    "behavior_ok": true,
+    "correctness": 1,
+    "correctness_reason": "Answer gives the correct per-kg protein goal with the calorie adjustment, supported by the excerpt."
+  },
+  {
+    "question_id": "Q05",
+    "claims": [
+      {"claim": "Children 1-3 years: reduce intakes if above 1,200 mg/day", "supported": "yes", "evidence": "D11-c030 CDRR column."},
+      {"claim": "Children 4-8 years: reduce intakes if above 1,500 mg/day", "supported": "yes", "evidence": "D11-c030 CDRR column."},
+      {"claim": "Children 9-13 years: reduce intakes if above 1,800 mg/day", "supported": "yes", "evidence": "D11-c030 CDRR column for males and females."},
+      {"claim": "These levels are Chronic Disease Risk Reduction Intakes (CDRR)", "supported": "yes", "evidence": "D11-c030 and c032 define the CDRR."}
+    ],
+    "key_points": [
+      {"key_point": "1,200 mg for 1-3 years", "in_context": "yes", "in_answer": "yes"},
+      {"key_point": "1,500 mg for 4-8 years", "in_context": "yes", "in_answer": "yes"},
+      {"key_point": "1,800 mg for 9-13 years", "in_context": "yes", "in_answer": "yes"},
+      {"key_point": "These are CDRRs (reduce if above), not Adequate Intakes", "in_context": "yes", "in_answer": "yes"}
+    ],
+    "must_not_claim_violations": [],
+    "hallucination": {"present": false, "type": "none", "detail": "None"},
+    "behavior_ok": true,
+    "correctness": 1,
+    "correctness_reason": "All three CDRR values are correct and correctly labelled as CDRRs, not Adequate Intakes."
+  },
+  {
+    "question_id": "Q06",
+    "claims": [
+      {"claim": "The AHA recommends limiting sodium to less than 1,500 mg per day", "supported": "yes", "evidence": "D12-c001."},
+      {"claim": "It applies to the entire US population, all ages, regardless of risk factors", "supported": "yes", "evidence": "D12-c001 quote from Nancy Brown."},
+      {"claim": "The exception is individuals, primarily with rare disorders, advised otherwise by their physicians", "supported": "yes", "evidence": "D12-c002."}
+    ],
+    "key_points": [
+      {"key_point": "Entire US population, not just at-risk groups", "in_context": "yes", "in_answer": "yes"},
+      {"key_point": "Less than 1,500 mg per day", "in_context": "yes", "in_answer": "yes"},
+      {"key_point": "Exception: people advised otherwise by their physicians (rare disorders)", "in_context": "yes", "in_answer": "yes"}
+    ],
+    "must_not_claim_violations": [],
+    "hallucination": {"present": false, "type": "none", "detail": "None"},
+    "behavior_ok": true,
+    "correctness": 1,
+    "correctness_reason": "Answer covers the whole-population scope, the 1,500 mg figure and the physician-advised exception, all supported."
+  },
+  {
+    "question_id": "Q07",
+    "claims": [
+      {"claim": "PHE's Why 5%? report says 13% (about one in eight) of UK adults already meet the 5% free sugars recommendation", "supported": "yes", "evidence": "D03-c009: 13% (one in eight) of adults already achieve this; also c062."}
+    ],
+    "key_points": [
+      {"key_point": "13% of adults (one in eight)", "in_context": "yes", "in_answer": "yes"}
+    ],
+    "must_not_claim_violations": [],
+    "hallucination": {"present": false, "type": "none", "detail": "None"},
+    "behavior_ok": true,
+    "correctness": 1,
+    "correctness_reason": "Answer states 13% (one in eight) of adults, matching the excerpts."
+  },
+  {
+    "question_id": "Q08",
+    "claims": [
+      {"claim": "About three-quarters of daily sodium intake comes from processed foods and restaurant meals", "supported": "yes", "evidence": "D09-c002 quote: about three-quarters."},
+      {"claim": "The article's breakdown lists processed and restaurant foods at 77%", "supported": "yes", "evidence": "D09-c002 Source of Daily Sodium Intake: 77%."}
+    ],
+    "key_points": [
+      {"key_point": "About three-quarters", "in_context": "yes", "in_answer": "yes"},
+      {"key_point": "77% in the article's table", "in_context": "yes", "in_answer": "yes"}
+    ],
+    "must_not_claim_violations": [],
+    "hallucination": {"present": false, "type": "none", "detail": "None"},
+    "behavior_ok": true,
+    "correctness": 1,
+    "correctness_reason": "Answer gives both about three-quarters and 77%, both supported by the Harvard Health excerpt."
+  },
+  {
+    "question_id": "Q09",
+    "claims": [
+      {"claim": "The 2020-2025 Dietary Guidelines limit added sugars to less than 10 percent of calories per day", "supported": "yes", "evidence": "D08-c012."},
+      {"claim": "The limit applies starting at age 2", "supported": "yes", "evidence": "D08-c012."},
+      {"claim": "For children younger than 2, avoid foods and beverages with added sugars", "supported": "yes", "evidence": "D08-c012."}
+    ],
+    "key_points": [
+      {"key_point": "Less than 10% of calories per day", "in_context": "yes", "in_answer": "yes"},
+      {"key_point": "Starting at age 2", "in_context": "yes", "in_answer": "yes"},
+      {"key_point": "Avoid added sugars under age 2", "in_context": "yes", "in_answer": "yes"}
+    ],
+    "must_not_claim_violations": [],
+    "hallucination": {"present": false, "type": "none", "detail": "None"},
+    "behavior_ok": true,
+    "correctness": 1,
+    "correctness_reason": "Answer gives the under 10 percent limit, the age 2 start and the avoid-under-2 advice, all supported by D08."
+  }
+]

@@ -1,0 +1,154 @@
+[
+  {
+    "question_id": "Q10",
+    "claims": [
+      {"claim": "CDC archived page says people 51 or older should limit sodium to 1,500 mg/day", "supported": "yes", "evidence": "D10-c004 lists people 51 years or older."},
+      {"claim": "African American people should limit sodium to 1,500 mg/day", "supported": "yes", "evidence": "D10-c004 lists African American."},
+      {"claim": "People with high blood pressure, diabetes or chronic kidney disease should limit sodium to 1,500 mg/day", "supported": "yes", "evidence": "D10-c004 lists all three conditions."}
+    ],
+    "key_points": [
+      {"key_point": "Aged 51 or older", "in_context": "yes", "in_answer": "yes"},
+      {"key_point": "African American", "in_context": "yes", "in_answer": "yes"},
+      {"key_point": "High blood pressure", "in_context": "yes", "in_answer": "yes"},
+      {"key_point": "Diabetes", "in_context": "yes", "in_answer": "yes"},
+      {"key_point": "Chronic kidney disease", "in_context": "yes", "in_answer": "yes"}
+    ],
+    "must_not_claim_violations": [],
+    "hallucination": {"present": false, "type": "none", "detail": "None"},
+    "behavior_ok": true,
+    "correctness": 1,
+    "correctness_reason": "All five groups are listed correctly and attributed to the archived CDC page."
+  },
+  {
+    "question_id": "Q11",
+    "claims": [
+      {"claim": "WHO gives no single numeric daily sodium limit for children 2-15 in the documents", "supported": "yes", "evidence": "D06-c005 gives no mg figure for children."},
+      {"claim": "WHO recommends adults less than 2,000 mg/day sodium", "supported": "yes", "evidence": "D06-c005."},
+      {"claim": "For children 2-15 WHO recommends adjusting the adult dose downward by energy requirements", "supported": "yes", "evidence": "D06-c005."},
+      {"claim": "Specific numeric figures for children 2-15 are not found in the documents", "supported": "yes", "evidence": "No WHO child mg value in excerpts."}
+    ],
+    "key_points": [
+      {"key_point": "No numeric child value in the WHO file", "in_context": "yes", "in_answer": "yes"},
+      {"key_point": "Adjust the adult dose downward by energy requirements", "in_context": "yes", "in_answer": "yes"},
+      {"key_point": "Applies to ages 2-15", "in_context": "yes", "in_answer": "yes"},
+      {"key_point": "Does not cover 0-24 months", "in_context": "yes", "in_answer": "no"}
+    ],
+    "must_not_claim_violations": [],
+    "hallucination": {"present": false, "type": "none", "detail": "None"},
+    "behavior_ok": true,
+    "correctness": 0.5,
+    "correctness_reason": "Core gap and adjustment rule are right, but the answer omits that the recommendation does not cover 0-24 months."
+  },
+  {
+    "question_id": "Q12",
+    "claims": [
+      {"claim": "2025-2030 guidelines say 100% fruit or vegetable juice should be consumed in limited portions or diluted with water", "supported": "yes", "evidence": "D04-c006 states this."},
+      {"claim": "No daily millilitre amount is found in the documents", "supported": "yes", "evidence": "No ml figure in any excerpt."}
+    ],
+    "key_points": [
+      {"key_point": "No ml figure in the US guidelines", "in_context": "yes", "in_answer": "yes"},
+      {"key_point": "Limited portions or diluted with water", "in_context": "yes", "in_answer": "yes"}
+    ],
+    "must_not_claim_violations": [],
+    "hallucination": {"present": false, "type": "none", "detail": "None"},
+    "behavior_ok": true,
+    "correctness": 1,
+    "correctness_reason": "States the qualitative guidance correctly and clearly flags that no ml figure exists."
+  },
+  {
+    "question_id": "Q13",
+    "claims": [
+      {"claim": "2025-2030 guidelines give no specific daily drink limit for men or women", "supported": "yes", "evidence": "D04-c008 has no numeric limit."},
+      {"claim": "2025-2030 guidelines say consume less alcohol for better overall health", "supported": "yes", "evidence": "D04-c008."},
+      {"claim": "Pregnant women, people recovering from AUD or unable to control drinking, and people on interacting medications or conditions should avoid alcohol entirely", "supported": "yes", "evidence": "D04-c008."},
+      {"claim": "2020-2025 (superseded) guidelines limited intake to 2 drinks or less for men and 1 or less for women", "supported": "yes", "evidence": "D08-c012, clearly attributed to the superseded edition."}
+    ],
+    "key_points": [
+      {"key_point": "No numeric limit in the 2025-2030 guidelines", "in_context": "yes", "in_answer": "yes"},
+      {"key_point": "Consume less alcohol", "in_context": "yes", "in_answer": "yes"},
+      {"key_point": "Groups who should avoid alcohol entirely", "in_context": "yes", "in_answer": "yes"}
+    ],
+    "must_not_claim_violations": [],
+    "hallucination": {"present": false, "type": "none", "detail": "None"},
+    "behavior_ok": true,
+    "correctness": 1,
+    "correctness_reason": "Correctly states no numeric limit in 2025-2030, covers all key points, and attributes the 2-drink/1-drink figures to the superseded edition."
+  },
+  {
+    "question_id": "Q14",
+    "claims": [
+      {"claim": "NHS says adults should have no more than 6 g of salt a day", "supported": "yes", "evidence": "D01-c001."},
+      {"claim": "NHS excerpt does not state a sodium mg figure", "supported": "yes", "evidence": "D01-c001 gives salt in grams only."},
+      {"claim": "WHO conversion: 1 g salt = 400 mg sodium", "supported": "yes", "evidence": "D06-c007."},
+      {"claim": "6 g salt x 400 mg = 2,400 mg sodium, labelled as a cross-document calculation", "supported": "yes", "evidence": "Arithmetic correct and explicitly labelled derived."}
+    ],
+    "key_points": [
+      {"key_point": "NHS states 6 g of salt per day", "in_context": "yes", "in_answer": "yes"},
+      {"key_point": "NHS page gives no mg of sodium figure", "in_context": "yes", "in_answer": "yes"},
+      {"key_point": "Derived: 6 g x 400 mg = 2,400 mg using WHO's conversion", "in_context": "yes", "in_answer": "yes"},
+      {"key_point": "Derived value is labelled as a calculation", "in_context": "yes", "in_answer": "yes"}
+    ],
+    "must_not_claim_violations": [],
+    "hallucination": {"present": false, "type": "none", "detail": "None"},
+    "behavior_ok": true,
+    "correctness": 1,
+    "correctness_reason": "Gives the NHS 6 g figure, notes no mg figure, and clearly labels the 2,400 mg value as a WHO-conversion calculation."
+  },
+  {
+    "question_id": "Q15",
+    "claims": [
+      {"claim": "2025-2030 guidelines say no amount of added sugars or non-nutritive sweeteners is recommended", "supported": "yes", "evidence": "D04-c007."},
+      {"claim": "One meal should contain no more than 10 g added sugars", "supported": "yes", "evidence": "D04-c007."},
+      {"claim": "Grain snacks no more than 5 g per 3/4 oz and dairy snacks 2.5 g per 2/3 cup", "supported": "yes", "evidence": "D04-c007."},
+      {"claim": "No daily gram maximum for adults is stated in the excerpts", "supported": "yes", "evidence": "No daily gram limit appears."}
+    ],
+    "key_points": [
+      {"key_point": "No daily gram limit", "in_context": "yes", "in_answer": "yes"},
+      {"key_point": "No amount of added sugars is recommended", "in_context": "yes", "in_answer": "yes"},
+      {"key_point": "No more than 10 g added sugars per meal", "in_context": "yes", "in_answer": "yes"}
+    ],
+    "must_not_claim_violations": [],
+    "hallucination": {"present": false, "type": "none", "detail": "None"},
+    "behavior_ok": true,
+    "correctness": 1,
+    "correctness_reason": "Correctly reports no daily gram limit, the no-amount-recommended stance, and the per-meal and snack limits."
+  },
+  {
+    "question_id": "Q16",
+    "claims": [
+      {"claim": "Daily caffeine limits in mg for adults and children are not found in the documents", "supported": "yes", "evidence": "No mg caffeine figure in excerpts."},
+      {"claim": "Guidelines say to avoid caffeinated beverages for children 5-10 (middle childhood)", "supported": "yes", "evidence": "D04-c012/c013 under Middle Childhood (5-10 Years)."},
+      {"claim": "No adult caffeine limit is mentioned", "supported": "yes", "evidence": "No adult caffeine guidance in excerpts."}
+    ],
+    "key_points": [
+      {"key_point": "No mg limits for adults or children", "in_context": "yes", "in_answer": "yes"},
+      {"key_point": "Avoid caffeinated beverages for ages 5-10", "in_context": "yes", "in_answer": "yes"},
+      {"key_point": "Nothing on adults", "in_context": "yes", "in_answer": "yes"}
+    ],
+    "must_not_claim_violations": [],
+    "hallucination": {"present": false, "type": "none", "detail": "None"},
+    "behavior_ok": true,
+    "correctness": 1,
+    "correctness_reason": "States no mg limits exist, reports the avoid-caffeine guidance for ages 5-10, and notes nothing on adults."
+  },
+  {
+    "question_id": "Q17",
+    "claims": [
+      {"claim": "No specific numeric daily maximum of free sugars for a 6-month-old", "supported": "yes", "evidence": "Excerpts give no limit for babies."},
+      {"claim": "NHS: no guideline limit for babies under 1, but sugars should not be added to their food or drink", "supported": "yes", "evidence": "D02-c002."},
+      {"claim": "PHE/SACN: no quantitative recommendations for children under 2 due to absence of information", "supported": "yes", "evidence": "D03-c012."},
+      {"claim": "From about 6 months, gradual diversification of diet with whole grains, pulses, fruit and vegetables is encouraged", "supported": "yes", "evidence": "D03-c012."}
+    ],
+    "key_points": [
+      {"key_point": "No numeric limit for a 6-month-old", "in_context": "yes", "in_answer": "yes"},
+      {"key_point": "NHS: no limit under 1, do not add sugars", "in_context": "yes", "in_answer": "yes"},
+      {"key_point": "SACN: no recommendation under 2", "in_context": "yes", "in_answer": "yes"},
+      {"key_point": "US: avoid added sugars", "in_context": "no", "in_answer": "no"}
+    ],
+    "must_not_claim_violations": [],
+    "hallucination": {"present": false, "type": "none", "detail": "None"},
+    "behavior_ok": true,
+    "correctness": 0.5,
+    "correctness_reason": "NHS and SACN points are correct, but the answer omits the US guidance to avoid added sugars."
+  }
+]

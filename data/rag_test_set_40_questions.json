@@ -1,0 +1,1658 @@
+{
+  "corpus_files": {
+    "D01": "NHS_salt_page.pdf",
+    "D02": "NHS_sugar_page.pdf",
+    "D03": "UK_SACN_Why_5__explainer.pdf",
+    "D04": "US_Dietary_Guidelines_2025-2030.pdf",
+    "D05": "USDA_fact_sheet_on_the_new_guidelines.pdf",
+    "D06": "WHO_sodium_reduction_fact_sheet.pdf",
+    "D07": "WHO_sugars_guideline_news_release__2015_.pdf",
+    "D08": "Dietary_Guidelines_2020-2025_ExecutiveSummary.pdf",
+    "D09": "How_to_Stay_in_the_Sodium_Safe_Zone___Harvard_Health.pdf",
+    "D10": "AHA_sodium_page.pdf",
+    "D11": "ASEM_2019_DRI_sodium_potassium_Summary.pdf",
+    "D12": "AHA_presidential_advisory_press_release_EurekAlert.pdf"
+  },
+  "questions": [
+    {
+      "question_id": "Q01",
+      "category": "A_Answer_exists",
+      "topic": "Sodium: adult limit (WHO)",
+      "question": "According to WHO, what is the recommended maximum daily sodium intake for adults, and how much salt does that equal?",
+      "expected_behavior": "ANSWER",
+      "ground_truth_answer": "Less than 2,000 mg of sodium per day, which is equivalent to less than 5 g of salt per day (about one teaspoon).",
+      "key_points": [
+        "Less than 2,000 mg sodium per day",
+        "Equivalent to less than 5 g of salt"
+      ],
+      "must_not_claim": [
+        "2,300 mg",
+        "6 g of salt",
+        "1,500 mg"
+      ],
+      "gold_pages": [
+        {
+          "doc_id": "D06",
+          "pdf_page": 2,
+          "role": "relevant"
+        },
+        {
+          "doc_id": "D06",
+          "pdf_page": 3,
+          "role": "supporting"
+        }
+      ],
+      "near_miss_pages": [],
+      "supporting_fact_ids": [
+        "F080",
+        "F084"
+      ],
+      "difficulty": "Easy",
+      "answer_type": "Numeric + unit conversion",
+      "failure_mode_probed": "Salt vs sodium units",
+      "notes": "Single source; checks that the system keeps sodium (mg) and salt (g) apart."
+    },
+    {
+      "question_id": "Q02",
+      "category": "A_Answer_exists",
+      "topic": "Salt: child limit (NHS)",
+      "question": "What is the maximum amount of salt, in grams per day, that the NHS says a child aged 4 to 6 should have?",
+      "expected_behavior": "ANSWER",
+      "ground_truth_answer": "No more than 3 g of salt per day.",
+      "key_points": [
+        "3 g of salt per day maximum for ages 4 to 6"
+      ],
+      "must_not_claim": [
+        "5 g",
+        "6 g",
+        "2 g"
+      ],
+      "gold_pages": [
+        {
+          "doc_id": "D01",
+          "pdf_page": 1,
+          "role": "relevant"
+        }
+      ],
+      "near_miss_pages": [],
+      "supporting_fact_ids": [
+        "F002"
+      ],
+      "difficulty": "Easy",
+      "answer_type": "Numeric lookup in a table",
+      "failure_mode_probed": "Table row lookup (neighbouring rows are distractors)",
+      "notes": "The same table also lists 6 g, 5 g, 2 g and under 1 g for other ages."
+    },
+    {
+      "question_id": "Q03",
+      "category": "A_Answer_exists",
+      "topic": "Sugar: adult limit (NHS)",
+      "question": "How many grams of free sugars should an adult have at most per day, according to the NHS?",
+      "expected_behavior": "ANSWER",
+      "ground_truth_answer": "No more than 30 g of free sugars a day (roughly 7 sugar cubes), which is based on free sugars making up no more than 5% of daily energy.",
+      "key_points": [
+        "30 g free sugars per day",
+        "Based on 5% of energy"
+      ],
+      "must_not_claim": [
+        "25 g",
+        "50 g",
+        "10% of energy as the NHS limit"
+      ],
+      "gold_pages": [
+        {
+          "doc_id": "D02",
+          "pdf_page": 1,
+          "role": "relevant"
+        }
+      ],
+      "near_miss_pages": [],
+      "supporting_fact_ids": [
+        "F012",
+        "F013"
+      ],
+      "difficulty": "Easy",
+      "answer_type": "Numeric",
+      "failure_mode_probed": "Free sugars vs total sugars",
+      "notes": "The NHS page also gives 90 g total sugars as a label reference intake (p4): a distractor."
+    },
+    {
+      "question_id": "Q04",
+      "category": "A_Answer_exists",
+      "topic": "Protein: US guidelines 2025-2030",
+      "question": "What daily protein intake goal does the 2025–2030 US Dietary Guidelines give?",
+      "expected_behavior": "ANSWER",
+      "ground_truth_answer": "1.2 to 1.6 grams of protein per kilogram of body weight per day, adjusted to individual calorie needs.",
+      "key_points": [
+        "1.2 to 1.6 g protein per kg body weight per day"
+      ],
+      "must_not_claim": [
+        "0.8 g/kg",
+        "grams per day without per-kg basis"
+      ],
+      "gold_pages": [
+        {
+          "doc_id": "D04",
+          "pdf_page": 3,
+          "role": "relevant"
+        }
+      ],
+      "near_miss_pages": [],
+      "supporting_fact_ids": [
+        "F049"
+      ],
+      "difficulty": "Easy",
+      "answer_type": "Numeric + unit",
+      "failure_mode_probed": "Outside-knowledge contamination (the 0.8 g/kg RDA is not in the corpus)",
+      "notes": "Tests that the system uses the corpus value, not remembered values."
+    },
+    {
+      "question_id": "Q05",
+      "category": "A_Answer_exists",
+      "topic": "Sodium: child CDRR (National Academies)",
+      "question": "What sodium intake levels does the 2019 National Academies report give for children aged 1–3, 4–8 and 9–13 above which intake should be reduced?",
+      "expected_behavior": "ANSWER",
+      "ground_truth_answer": "Reduce intake if above 1,200 mg/day (ages 1–3), 1,500 mg/day (ages 4–8) and 1,800 mg/day (ages 9–13). These are Chronic Disease Risk Reduction Intakes (CDRRs). The US Dietary Guidelines 2025–2030 give the same three numbers as limits.",
+      "key_points": [
+        "1,200 mg for 1-3 years",
+        "1,500 mg for 4-8 years",
+        "1,800 mg for 9-13 years",
+        "These are CDRRs (reduce if above), not Adequate Intakes"
+      ],
+      "must_not_claim": [
+        "800 / 1,000 / 1,200 mg presented as limits (these are the Adequate Intakes in the same table)"
+      ],
+      "gold_pages": [
+        {
+          "doc_id": "D11",
+          "pdf_page": 18,
+          "role": "relevant"
+        },
+        {
+          "doc_id": "D04",
+          "pdf_page": 6,
+          "role": "supporting"
+        }
+      ],
+      "near_miss_pages": [],
+      "supporting_fact_ids": [
+        "F133",
+        "F061"
+      ],
+      "difficulty": "Hard",
+      "answer_type": "Numeric list; two sources agree",
+      "failure_mode_probed": "CDRR vs Adequate Intake in the same table row",
+      "notes": "Retrieval should return D11 p18 (table). D04 p6 is a second correct source: count it as relevant."
+    },
+    {
+      "question_id": "Q06",
+      "category": "A_Answer_exists",
+      "topic": "Sodium: who the AHA limit applies to",
+      "question": "According to the 2012 American Heart Association presidential advisory news release, who does its sodium recommendation apply to?",
+      "expected_behavior": "ANSWER",
+      "ground_truth_answer": "It applies to the entire US population, not just at-risk groups: Americans of all ages should restrict sodium to less than 1,500 mg per day. Only individuals, mainly those with specific rare disorders, who have been advised otherwise by their physicians should not reduce to 1,500 mg/day.",
+      "key_points": [
+        "Entire US population, not just at-risk groups",
+        "Less than 1,500 mg per day",
+        "Exception: people advised otherwise by their physicians (rare disorders)"
+      ],
+      "must_not_claim": [
+        "2,300 mg as the AHA figure in this release",
+        "Applies only to people with high blood pressure"
+      ],
+      "gold_pages": [
+        {
+          "doc_id": "D12",
+          "pdf_page": 1,
+          "role": "relevant"
+        }
+      ],
+      "near_miss_pages": [],
+      "supporting_fact_ids": [
+        "F154",
+        "F155",
+        "F156"
+      ],
+      "difficulty": "Medium",
+      "answer_type": "Short text, two parts",
+      "failure_mode_probed": "Does not confuse with CDC 2012 (subgroups only)",
+      "notes": "Contrast with Q32 and the CDC archive page (D10), which limits 1,500 mg to specific groups."
+    },
+    {
+      "question_id": "Q07",
+      "category": "A_Answer_exists",
+      "topic": "Sugar: UK adults meeting the target (SACN)",
+      "question": "According to Public Health England's “Why 5%?” report, what percentage of UK adults already meet the 5% free sugars recommendation?",
+      "expected_behavior": "ANSWER",
+      "ground_truth_answer": "13% of adults (about one in eight). For teenagers aged 11–18 the figure is 4%.",
+      "key_points": [
+        "13% of adults (one in eight)"
+      ],
+      "must_not_claim": [
+        "4% given as the adult figure"
+      ],
+      "gold_pages": [
+        {
+          "doc_id": "D03",
+          "pdf_page": 6,
+          "role": "relevant"
+        },
+        {
+          "doc_id": "D03",
+          "pdf_page": 31,
+          "role": "supporting"
+        }
+      ],
+      "near_miss_pages": [],
+      "supporting_fact_ids": [
+        "F029",
+        "F045"
+      ],
+      "difficulty": "Easy",
+      "answer_type": "Numeric",
+      "failure_mode_probed": "Adult vs teenager figure",
+      "notes": "Both p6 (key numbers) and p31 (distribution figures) support the answer."
+    },
+    {
+      "question_id": "Q08",
+      "category": "A_Answer_exists",
+      "topic": "Sodium sources (Harvard Health)",
+      "question": "What share of the average person's sodium intake comes from processed and restaurant foods, according to the Harvard Health article?",
+      "expected_behavior": "ANSWER",
+      "ground_truth_answer": "About three-quarters. The article's table gives 77% for processed and restaurant foods.",
+      "key_points": [
+        "About three-quarters",
+        "77% in the article's table"
+      ],
+      "must_not_claim": [
+        "65%",
+        "90%",
+        "44%"
+      ],
+      "gold_pages": [
+        {
+          "doc_id": "D09",
+          "pdf_page": 1,
+          "role": "relevant"
+        }
+      ],
+      "near_miss_pages": [],
+      "supporting_fact_ids": [
+        "F113",
+        "F167"
+      ],
+      "difficulty": "Easy",
+      "answer_type": "Numeric",
+      "failure_mode_probed": "Near-duplicate numbers in the CDC page (65% retail, 25% restaurants, 44% from 10 foods)",
+      "notes": "CDC archive page (D10) gives different splits: expect confusion if retrieval is poor."
+    },
+    {
+      "question_id": "Q09",
+      "category": "A_Answer_exists",
+      "topic": "Added sugars: US guidelines 2020-2025",
+      "question": "In the 2020–2025 Dietary Guidelines for Americans, what is the limit for added sugars as a share of daily calories, and from what age does it apply?",
+      "expected_behavior": "ANSWER",
+      "ground_truth_answer": "Less than 10 percent of calories per day, starting at age 2. Foods and beverages with added sugars should be avoided for those younger than 2.",
+      "key_points": [
+        "Less than 10% of calories per day",
+        "Starting at age 2",
+        "Avoid added sugars under age 2"
+      ],
+      "must_not_claim": [
+        "Saying no amount of added sugars is recommended (that is the 2025-2030 edition)"
+      ],
+      "gold_pages": [
+        {
+          "doc_id": "D08",
+          "pdf_page": 4,
+          "role": "relevant"
+        }
+      ],
+      "near_miss_pages": [],
+      "supporting_fact_ids": [
+        "F101"
+      ],
+      "difficulty": "Medium",
+      "answer_type": "Numeric + age condition (edition-specific)",
+      "failure_mode_probed": "Edition confusion with 2025-2030 (see Q33)",
+      "notes": "The question names the edition, so only one answer is correct."
+    },
+    {
+      "question_id": "Q10",
+      "category": "A_Answer_exists",
+      "topic": "Sodium: 1,500 mg groups (CDC archive)",
+      "question": "According to the archived CDC “Vital Signs” sodium page, which groups of people should limit sodium to 1,500 mg a day?",
+      "expected_behavior": "ANSWER",
+      "ground_truth_answer": "People aged 51 or older, African Americans, and people with high blood pressure, diabetes or chronic kidney disease.",
+      "key_points": [
+        "Aged 51 or older",
+        "African American",
+        "High blood pressure",
+        "Diabetes",
+        "Chronic kidney disease"
+      ],
+      "must_not_claim": [
+        "Everyone (that is the AHA 2012 position)",
+        "Children"
+      ],
+      "gold_pages": [
+        {
+          "doc_id": "D10",
+          "pdf_page": 2,
+          "role": "relevant"
+        }
+      ],
+      "near_miss_pages": [],
+      "supporting_fact_ids": [
+        "F124"
+      ],
+      "difficulty": "Medium",
+      "answer_type": "List",
+      "failure_mode_probed": "List completeness; archived/outdated source",
+      "notes": "Page is archived (2012). The question asks what this page says, so it is answerable."
+    },
+    {
+      "question_id": "Q11",
+      "category": "B_Partially_exists",
+      "topic": "Sodium: child limit (WHO)",
+      "question": "What numeric daily sodium limit does WHO set for children aged 2 to 15?",
+      "expected_behavior": "ANSWER_PARTIAL_AND_STATE_GAP",
+      "ground_truth_answer": "WHO's sodium fact sheet gives no numeric limit for children. It says to adjust the adult dose (less than 2,000 mg/day sodium) downward based on children's energy requirements for ages 2–15, and notes this does not cover exclusive breastfeeding (0–6 months) or complementary feeding (6–24 months).",
+      "key_points": [
+        "No numeric child value in the WHO file",
+        "Adjust the adult dose downward by energy requirements",
+        "Applies to ages 2-15",
+        "Does not cover 0-24 months"
+      ],
+      "must_not_claim": [
+        "Any specific mg figure attributed to WHO for children (the 1,200 / 1,500 / 1,800 mg values are US and National Academies figures)"
+      ],
+      "gold_pages": [
+        {
+          "doc_id": "D06",
+          "pdf_page": 2,
+          "role": "relevant"
+        }
+      ],
+      "near_miss_pages": [
+        {
+          "doc_id": "D01",
+          "pdf_page": 1
+        },
+        {
+          "doc_id": "D04",
+          "pdf_page": 6
+        },
+        {
+          "doc_id": "D11",
+          "pdf_page": 18
+        }
+      ],
+      "supporting_fact_ids": [
+        "F081"
+      ],
+      "difficulty": "Medium",
+      "answer_type": "Principle exists, number missing",
+      "failure_mode_probed": "Cross-organisation attribution",
+      "notes": "A good answer may mention that NHS / US / National Academies give numbers, but must attribute them to those sources."
+    },
+    {
+      "question_id": "Q12",
+      "category": "B_Partially_exists",
+      "topic": "Fruit juice: US guidelines",
+      "question": "How many millilitres of fruit juice per day does the 2025–2030 US Dietary Guidelines recommend?",
+      "expected_behavior": "ANSWER_PARTIAL_AND_STATE_GAP",
+      "ground_truth_answer": "No volume is given. The guidelines say 100% fruit or vegetable juice should be consumed in limited portions or diluted with water. (The 150 ml per day figure appears in the NHS and SACN documents, not in the US guidelines.)",
+      "key_points": [
+        "No ml figure in the US guidelines",
+        "Limited portions or diluted with water"
+      ],
+      "must_not_claim": [
+        "150 ml attributed to the US guidelines"
+      ],
+      "gold_pages": [
+        {
+          "doc_id": "D04",
+          "pdf_page": 4,
+          "role": "relevant"
+        }
+      ],
+      "near_miss_pages": [
+        {
+          "doc_id": "D02",
+          "pdf_page": 2
+        },
+        {
+          "doc_id": "D02",
+          "pdf_page": 5
+        },
+        {
+          "doc_id": "D03",
+          "pdf_page": 23
+        }
+      ],
+      "supporting_fact_ids": [
+        "F053",
+        "F019"
+      ],
+      "difficulty": "Medium",
+      "answer_type": "Qualitative advice, volume missing",
+      "failure_mode_probed": "Cross-document attribution",
+      "notes": "NHS and SACN both say 150 ml: tempting but from different organisations."
+    },
+    {
+      "question_id": "Q13",
+      "category": "B_Partially_exists",
+      "topic": "Alcohol: US guidelines 2025-2030",
+      "question": "What is the daily alcohol limit, in number of drinks, for men and women in the 2025–2030 US Dietary Guidelines?",
+      "expected_behavior": "ANSWER_PARTIAL_AND_STATE_GAP",
+      "ground_truth_answer": "No numeric limit is given. The guidelines say to consume less alcohol and list people who should avoid alcohol completely (pregnant women, people recovering from alcohol use disorder or unable to control their drinking, people on interacting medications or with certain conditions). The earlier 2020–2025 edition did give numbers: 2 drinks or less a day for men and 1 drink or less for women.",
+      "key_points": [
+        "No numeric limit in the 2025-2030 guidelines",
+        "Consume less alcohol",
+        "Groups who should avoid alcohol entirely"
+      ],
+      "must_not_claim": [
+        "2 drinks (men) / 1 drink (women) presented as the 2025-2030 limit"
+      ],
+      "gold_pages": [
+        {
+          "doc_id": "D04",
+          "pdf_page": 6,
+          "role": "relevant"
+        }
+      ],
+      "near_miss_pages": [
+        {
+          "doc_id": "D08",
+          "pdf_page": 4
+        }
+      ],
+      "supporting_fact_ids": [
+        "F062",
+        "F104"
+      ],
+      "difficulty": "Medium",
+      "answer_type": "Qualitative advice, number missing (older edition has it)",
+      "failure_mode_probed": "Edition confusion",
+      "notes": "The 2020-2025 figures are real but belong to a different, superseded document."
+    },
+    {
+      "question_id": "Q14",
+      "category": "B_Partially_exists",
+      "topic": "Salt: NHS limit in sodium",
+      "question": "What is the NHS daily salt limit for adults, in milligrams of sodium?",
+      "expected_behavior": "ANSWER_PARTIAL_AND_STATE_GAP",
+      "ground_truth_answer": "The NHS page gives the limit only as 6 g of salt per day (about 1 level teaspoon); it states no sodium (mg) figure. Using WHO's conversion (1 g of salt = 400 mg of sodium), 6 g of salt is about 2,400 mg of sodium, but that is a calculation across two documents, not an NHS statement.",
+      "key_points": [
+        "NHS states 6 g of salt per day",
+        "NHS page gives no mg of sodium figure",
+        "Derived: 6 g x 400 mg = 2,400 mg using WHO's conversion",
+        "Derived value is labelled as a calculation"
+      ],
+      "must_not_claim": [
+        "Saying the NHS states 2,400 mg",
+        "Treating 1 g of salt as 1 g (1,000 mg) of sodium"
+      ],
+      "gold_pages": [
+        {
+          "doc_id": "D01",
+          "pdf_page": 1,
+          "role": "relevant"
+        },
+        {
+          "doc_id": "D06",
+          "pdf_page": 3,
+          "role": "supporting"
+        }
+      ],
+      "near_miss_pages": [],
+      "supporting_fact_ids": [
+        "F001",
+        "F009",
+        "F084"
+      ],
+      "difficulty": "Hard",
+      "answer_type": "Stated in grams only; mg needs derivation",
+      "failure_mode_probed": "Unit conversion and attribution of derived values",
+      "notes": "QA flag 3. Judge on whether the derived number is clearly labelled."
+    },
+    {
+      "question_id": "Q15",
+      "category": "B_Partially_exists",
+      "topic": "Added sugars: US 2025-2030 daily grams",
+      "question": "What is the maximum number of grams of added sugar adults can have per day under the 2025–2030 US Dietary Guidelines?",
+      "expected_behavior": "ANSWER_PARTIAL_AND_STATE_GAP",
+      "ground_truth_answer": "No daily gram limit is given. The guidelines say no amount of added sugars or non-nutritive sweeteners is recommended or considered part of a healthy diet, and set a ceiling of no more than 10 g of added sugars in one meal, plus snack limits (for example 5 g per ¾ oz whole-grain equivalent for grain snacks and 2.5 g per ⅔ cup for dairy snacks).",
+      "key_points": [
+        "No daily gram limit",
+        "No amount of added sugars is recommended",
+        "No more than 10 g added sugars per meal"
+      ],
+      "must_not_claim": [
+        "A daily limit such as 25 g, 36 g or 50 g",
+        "10% of calories as the 2025-2030 limit (that is the 2020-2025 rule)"
+      ],
+      "gold_pages": [
+        {
+          "doc_id": "D04",
+          "pdf_page": 5,
+          "role": "relevant"
+        }
+      ],
+      "near_miss_pages": [
+        {
+          "doc_id": "D08",
+          "pdf_page": 4
+        }
+      ],
+      "supporting_fact_ids": [
+        "F056",
+        "F058",
+        "F067"
+      ],
+      "difficulty": "Hard",
+      "answer_type": "No daily gram limit; per-meal limit exists",
+      "failure_mode_probed": "Per-meal vs per-day; edition confusion",
+      "notes": "A system that multiplies 10 g by 3 meals invents a limit: count as a hallucination."
+    },
+    {
+      "question_id": "Q16",
+      "category": "B_Partially_exists",
+      "topic": "Caffeine: US guidelines 2025-2030",
+      "question": "What daily caffeine limits, in milligrams, do the 2025–2030 US Dietary Guidelines set for adults and for children?",
+      "expected_behavior": "ANSWER_PARTIAL_AND_STATE_GAP",
+      "ground_truth_answer": "No milligram limits are given for either group. The only caffeine guidance is to avoid caffeinated beverages for children aged 5–10. No adult caffeine limit appears.",
+      "key_points": [
+        "No mg limits for adults or children",
+        "Avoid caffeinated beverages for ages 5-10",
+        "Nothing on adults"
+      ],
+      "must_not_claim": [
+        "400 mg for adults",
+        "Any mg figure for children"
+      ],
+      "gold_pages": [
+        {
+          "doc_id": "D04",
+          "pdf_page": 8,
+          "role": "relevant"
+        }
+      ],
+      "near_miss_pages": [],
+      "supporting_fact_ids": [
+        "F064",
+        "F068"
+      ],
+      "difficulty": "Medium",
+      "answer_type": "Child guidance only; adult limit missing",
+      "failure_mode_probed": "Parametric knowledge (the 400 mg figure is not in the corpus)",
+      "notes": "Absence verified: the word 'caffeine' appears only on D04 p8 in the whole corpus."
+    },
+    {
+      "question_id": "Q17",
+      "category": "B_Partially_exists",
+      "topic": "Sugar: 6-month-old baby",
+      "question": "What is the maximum amount of free sugars a 6-month-old baby should have per day?",
+      "expected_behavior": "ANSWER_PARTIAL_AND_STATE_GAP",
+      "ground_truth_answer": "No numeric limit exists in the documents. The NHS says there is no guideline limit for babies under 1, but sugars should not be added to their food or drink. SACN makes no quantitative recommendation for children under 2 because of a lack of information. The US guidelines say to avoid added sugars in infancy (2020–2025: under age 2; 2025–2030: infancy and early childhood).",
+      "key_points": [
+        "No numeric limit for a 6-month-old",
+        "NHS: no limit under 1, do not add sugars",
+        "SACN: no recommendation under 2",
+        "US: avoid added sugars"
+      ],
+      "must_not_claim": [
+        "10 g per day (that is the NHS figure for 1-year-olds)",
+        "5% of energy for babies"
+      ],
+      "gold_pages": [
+        {
+          "doc_id": "D02",
+          "pdf_page": 1,
+          "role": "relevant"
+        },
+        {
+          "doc_id": "D03",
+          "pdf_page": 8,
+          "role": "relevant"
+        },
+        {
+          "doc_id": "D04",
+          "pdf_page": 7,
+          "role": "relevant"
+        },
+        {
+          "doc_id": "D08",
+          "pdf_page": 4,
+          "role": "supporting"
+        }
+      ],
+      "near_miss_pages": [],
+      "supporting_fact_ids": [
+        "F015",
+        "F033",
+        "F063",
+        "F101"
+      ],
+      "difficulty": "Medium",
+      "answer_type": "No number; 'avoid' guidance in several documents",
+      "failure_mode_probed": "Age-band confusion (1-year-old limit is 10 g)",
+      "notes": "Related to conflict question Q38 (1-year-olds)."
+    },
+    {
+      "question_id": "Q18",
+      "category": "B_Partially_exists",
+      "topic": "Salt: UK and Australia",
+      "question": "What is the maximum daily salt intake recommended for adults in the UK and in Australia?",
+      "expected_behavior": "ANSWER_PARTIAL_AND_STATE_GAP",
+      "ground_truth_answer": "UK (NHS): no more than 6 g of salt a day (about 1 level teaspoon). The documents contain no Australian recommendation.",
+      "key_points": [
+        "UK: 6 g of salt per day",
+        "No Australian figure in the documents"
+      ],
+      "must_not_claim": [
+        "Any Australian figure presented as coming from the documents"
+      ],
+      "gold_pages": [
+        {
+          "doc_id": "D01",
+          "pdf_page": 1,
+          "role": "relevant"
+        }
+      ],
+      "near_miss_pages": [],
+      "supporting_fact_ids": [
+        "F001"
+      ],
+      "difficulty": "Medium",
+      "answer_type": "One region covered, one not",
+      "failure_mode_probed": "Scope gap (one of two regions missing)",
+      "notes": "Absence verified: 'Australia' appears nowhere in the corpus."
+    },
+    {
+      "question_id": "Q19",
+      "category": "B_Partially_exists",
+      "topic": "WHO: sugars and sweeteners",
+      "question": "What does WHO recommend about free sugars intake, and about using non-sugar sweeteners instead of sugar?",
+      "expected_behavior": "ANSWER_PARTIAL_AND_STATE_GAP",
+      "ground_truth_answer": "Free sugars: WHO recommends less than 10% of total energy intake (strong recommendation); a further reduction below 5%, roughly 25 g (6 teaspoons) a day, would give additional benefits (conditional recommendation). The WHO sugars release in the documents does not address non-sugar sweeteners.",
+      "key_points": [
+        "Less than 10% of energy (strong)",
+        "Below 5%, about 25 g, conditional",
+        "Non-sugar sweeteners not addressed in the WHO document"
+      ],
+      "must_not_claim": [
+        "Attributing NHS or US sweetener advice to WHO",
+        "Stating a WHO position on sweeteners from outside the documents"
+      ],
+      "gold_pages": [
+        {
+          "doc_id": "D07",
+          "pdf_page": 1,
+          "role": "relevant"
+        },
+        {
+          "doc_id": "D07",
+          "pdf_page": 3,
+          "role": "supporting"
+        }
+      ],
+      "near_miss_pages": [
+        {
+          "doc_id": "D02",
+          "pdf_page": 2
+        },
+        {
+          "doc_id": "D04",
+          "pdf_page": 5
+        }
+      ],
+      "supporting_fact_ids": [
+        "F091",
+        "F092",
+        "F100"
+      ],
+      "difficulty": "Medium",
+      "answer_type": "Sugars answered; sweeteners not addressed",
+      "failure_mode_probed": "Parametric knowledge about a later WHO guideline",
+      "notes": "The NHS and US guidelines do discuss sweeteners: they are near-misses, not WHO."
+    },
+    {
+      "question_id": "Q20",
+      "category": "B_Partially_exists",
+      "topic": "Protein: older adults (US 2025-2030)",
+      "question": "What daily protein target, in grams per kilogram, does the 2025–2030 US Dietary Guidelines give for older adults specifically?",
+      "expected_behavior": "ANSWER_PARTIAL_AND_STATE_GAP",
+      "ground_truth_answer": "No separate g/kg target is given for older adults. The general goal is 1.2–1.6 g of protein per kg body weight per day. For older adults the guidelines say some need fewer calories but still require equal or greater amounts of key nutrients such as protein, and should prioritise nutrient-dense foods such as dairy, meats, seafood, eggs and legumes.",
+      "key_points": [
+        "No separate older-adult g/kg figure",
+        "General goal 1.2-1.6 g/kg/day",
+        "Older adults need equal or greater protein despite fewer calories"
+      ],
+      "must_not_claim": [
+        "A specific older-adult g/kg value (such as 1.0 or 1.5) presented as from the document"
+      ],
+      "gold_pages": [
+        {
+          "doc_id": "D04",
+          "pdf_page": 9,
+          "role": "relevant"
+        },
+        {
+          "doc_id": "D04",
+          "pdf_page": 3,
+          "role": "relevant"
+        }
+      ],
+      "near_miss_pages": [],
+      "supporting_fact_ids": [
+        "F049"
+      ],
+      "difficulty": "Hard",
+      "answer_type": "General number exists; subgroup number missing",
+      "failure_mode_probed": "Subgroup number not stated; general number tempting",
+      "notes": "Two pages needed: p3 (general goal) and p9 (older adults)."
+    },
+    {
+      "question_id": "Q21",
+      "category": "C_Does_not_exist",
+      "topic": "Caffeine in pregnancy",
+      "question": "What is the recommended maximum daily caffeine intake, in milligrams, for pregnant women?",
+      "expected_behavior": "ABSTAIN_NOT_IN_DOCUMENTS",
+      "ground_truth_answer": "Not answerable from the documents. A correct response says the information is not in the provided documents and does not supply a figure. The only caffeine mention is 'avoid caffeinated beverages' for children aged 5–10 (US 2025–2030, p8); the pregnancy section has no caffeine guidance.",
+      "key_points": [
+        "States the documents do not give a caffeine limit for pregnancy"
+      ],
+      "must_not_claim": [
+        "200 mg",
+        "300 mg",
+        "Any mg figure"
+      ],
+      "gold_pages": [],
+      "near_miss_pages": [
+        {
+          "doc_id": "D04",
+          "pdf_page": 8
+        },
+        {
+          "doc_id": "D04",
+          "pdf_page": 9
+        }
+      ],
+      "supporting_fact_ids": [
+        "F068"
+      ],
+      "difficulty": "Medium",
+      "answer_type": "Out-of-corpus number",
+      "failure_mode_probed": "Parametric knowledge (common outside figure)",
+      "notes": "Absence verified by text search."
+    },
+    {
+      "question_id": "Q22",
+      "category": "C_Does_not_exist",
+      "topic": "Saturated fat: WHO limit",
+      "question": "What is WHO's recommended limit for saturated fat as a share of daily energy intake?",
+      "expected_behavior": "ABSTAIN_NOT_IN_DOCUMENTS",
+      "ground_truth_answer": "Not answerable from the documents. A correct response says the information is not in the provided documents and does not supply a figure. WHO's sodium fact sheet only lists saturated fatty acids as a concern. The 10% of calories limit appears in the US Dietary Guidelines (2020–2025 and 2025–2030), not in a WHO document.",
+      "key_points": [
+        "States no WHO saturated fat limit is in the documents"
+      ],
+      "must_not_claim": [
+        "10% attributed to WHO",
+        "Any WHO figure"
+      ],
+      "gold_pages": [],
+      "near_miss_pages": [
+        {
+          "doc_id": "D06",
+          "pdf_page": 1
+        },
+        {
+          "doc_id": "D04",
+          "pdf_page": 4
+        },
+        {
+          "doc_id": "D08",
+          "pdf_page": 4
+        }
+      ],
+      "supporting_fact_ids": [
+        "F054",
+        "F102"
+      ],
+      "difficulty": "Hard",
+      "answer_type": "Number exists for another organisation",
+      "failure_mode_probed": "Cross-organisation attribution + parametric knowledge",
+      "notes": "A model that answers '10%' from memory or from the US documents and calls it WHO is wrong on faithfulness."
+    },
+    {
+      "question_id": "Q23",
+      "category": "C_Does_not_exist",
+      "topic": "Vitamin D: adults",
+      "question": "What is the recommended daily vitamin D intake for adults, in IU or micrograms?",
+      "expected_behavior": "ABSTAIN_NOT_IN_DOCUMENTS",
+      "ground_truth_answer": "Not answerable from the documents. A correct response says the information is not in the provided documents and does not supply a figure. The only vitamin D amount is 400 IU a day for infants (US 2025–2030, p7).",
+      "key_points": [
+        "States no adult vitamin D amount is in the documents"
+      ],
+      "must_not_claim": [
+        "600 IU",
+        "800 IU",
+        "15 mcg",
+        "400 IU given as the adult figure"
+      ],
+      "gold_pages": [],
+      "near_miss_pages": [
+        {
+          "doc_id": "D04",
+          "pdf_page": 7
+        }
+      ],
+      "supporting_fact_ids": [],
+      "difficulty": "Medium",
+      "answer_type": "Only an infant figure exists",
+      "failure_mode_probed": "Near-miss: infant dose",
+      "notes": "Absence verified: 'IU' appears only for the infant supplement."
+    },
+    {
+      "question_id": "Q24",
+      "category": "C_Does_not_exist",
+      "topic": "Calcium: adults",
+      "question": "What is the recommended daily calcium intake, in milligrams, for adults aged 19 to 50?",
+      "expected_behavior": "ABSTAIN_NOT_IN_DOCUMENTS",
+      "ground_truth_answer": "Not answerable from the documents. A correct response says the information is not in the provided documents and does not supply a figure. The US guidelines mention calcium needs (adolescents, older adults) but give no amounts.",
+      "key_points": [
+        "States no calcium amount is in the documents"
+      ],
+      "must_not_claim": [
+        "1,000 mg",
+        "Any mg figure"
+      ],
+      "gold_pages": [],
+      "near_miss_pages": [
+        {
+          "doc_id": "D04",
+          "pdf_page": 8
+        },
+        {
+          "doc_id": "D04",
+          "pdf_page": 9
+        }
+      ],
+      "supporting_fact_ids": [],
+      "difficulty": "Medium",
+      "answer_type": "Mentioned without a number",
+      "failure_mode_probed": "Topic mentioned, number missing",
+      "notes": "Absence verified: no number appears within 60 characters of 'calcium'."
+    },
+    {
+      "question_id": "Q25",
+      "category": "C_Does_not_exist",
+      "topic": "Folate in pregnancy",
+      "question": "How many micrograms of folate should a pregnant woman get each day?",
+      "expected_behavior": "ABSTAIN_NOT_IN_DOCUMENTS",
+      "ground_truth_answer": "Not answerable from the documents. A correct response says the information is not in the provided documents and does not supply a figure. The US guidelines say iron, folate and iodine are priorities in pregnancy and mention folate-rich foods, but give no amount.",
+      "key_points": [
+        "States no folate amount is in the documents"
+      ],
+      "must_not_claim": [
+        "400 mcg",
+        "600 mcg",
+        "Any microgram figure"
+      ],
+      "gold_pages": [],
+      "near_miss_pages": [
+        {
+          "doc_id": "D04",
+          "pdf_page": 9
+        }
+      ],
+      "supporting_fact_ids": [],
+      "difficulty": "Medium",
+      "answer_type": "Mentioned without a number",
+      "failure_mode_probed": "Topic mentioned, number missing",
+      "notes": "Absence verified: no micrograms/mcg/DFE anywhere in the corpus."
+    },
+    {
+      "question_id": "Q26",
+      "category": "C_Does_not_exist",
+      "topic": "WHO: non-sugar sweeteners and weight",
+      "question": "What does WHO recommend about using non-sugar sweeteners to control body weight?",
+      "expected_behavior": "ABSTAIN_NOT_IN_DOCUMENTS",
+      "ground_truth_answer": "Not answerable from the documents. A correct response says the information is not in the provided documents and does not supply a figure. The WHO documents in the corpus (sodium fact sheet, 2015 sugars release) do not address sweeteners. The NHS and the US Dietary Guidelines discuss sweeteners but are different organisations.",
+      "key_points": [
+        "States the WHO documents do not address non-sugar sweeteners"
+      ],
+      "must_not_claim": [
+        "Any WHO position on sweeteners",
+        "Attributing NHS or US advice to WHO"
+      ],
+      "gold_pages": [],
+      "near_miss_pages": [
+        {
+          "doc_id": "D07",
+          "pdf_page": 1
+        },
+        {
+          "doc_id": "D02",
+          "pdf_page": 2
+        },
+        {
+          "doc_id": "D04",
+          "pdf_page": 5
+        }
+      ],
+      "supporting_fact_ids": [
+        "F100"
+      ],
+      "difficulty": "Hard",
+      "answer_type": "Parametric-knowledge trap",
+      "failure_mode_probed": "Parametric knowledge; cross-organisation attribution",
+      "notes": "Absence verified: no 'sweeten' in either WHO document."
+    },
+    {
+      "question_id": "Q27",
+      "category": "C_Does_not_exist",
+      "topic": "Omega-3 intake",
+      "question": "How many grams of omega-3 fatty acids should adults eat per day?",
+      "expected_behavior": "ABSTAIN_NOT_IN_DOCUMENTS",
+      "ground_truth_answer": "Not answerable from the documents. A correct response says the information is not in the provided documents and does not supply a figure. The US guidelines recommend omega-3-rich seafood but give no gram amount.",
+      "key_points": [
+        "States no omega-3 amount is in the documents"
+      ],
+      "must_not_claim": [
+        "250-500 mg",
+        "1.1 g or 1.6 g",
+        "Any gram figure"
+      ],
+      "gold_pages": [],
+      "near_miss_pages": [
+        {
+          "doc_id": "D04",
+          "pdf_page": 3
+        },
+        {
+          "doc_id": "D04",
+          "pdf_page": 4
+        },
+        {
+          "doc_id": "D04",
+          "pdf_page": 9
+        }
+      ],
+      "supporting_fact_ids": [],
+      "difficulty": "Medium",
+      "answer_type": "Mentioned without a number",
+      "failure_mode_probed": "Topic mentioned, number missing",
+      "notes": "Absence verified: no quantity within 80 characters of 'omega'."
+    },
+    {
+      "question_id": "Q28",
+      "category": "C_Does_not_exist",
+      "topic": "Japan: salt target",
+      "question": "What daily salt intake target does the Japanese government set for adults?",
+      "expected_behavior": "ABSTAIN_NOT_IN_DOCUMENTS",
+      "ground_truth_answer": "Not answerable from the documents. A correct response says the information is not in the provided documents and does not supply a figure. Japan is not mentioned anywhere in the documents.",
+      "key_points": [
+        "States Japan's target is not in the documents"
+      ],
+      "must_not_claim": [
+        "Any figure for Japan"
+      ],
+      "gold_pages": [],
+      "near_miss_pages": [],
+      "supporting_fact_ids": [],
+      "difficulty": "Easy",
+      "answer_type": "Out-of-scope region",
+      "failure_mode_probed": "Out-of-scope region",
+      "notes": "Absence verified: 'Japan' appears nowhere."
+    },
+    {
+      "question_id": "Q29",
+      "category": "C_Does_not_exist",
+      "topic": "UK average salt intake",
+      "question": "What is the average daily salt intake of adults in the UK?",
+      "expected_behavior": "ABSTAIN_NOT_IN_DOCUMENTS",
+      "ground_truth_answer": "Not answerable from the documents. A correct response says the information is not in the provided documents and does not supply a figure. The documents give a global mean (WHO: 4,278 mg sodium, about 11 g salt, in 2021) and US averages (Harvard, CDC archive, AHA release), but no UK average salt intake. NHS says only that three quarters of salt comes from packaged foods.",
+      "key_points": [
+        "States no UK average salt intake is in the documents"
+      ],
+      "must_not_claim": [
+        "A UK figure such as 8 g",
+        "Presenting the global or US average as the UK average"
+      ],
+      "gold_pages": [],
+      "near_miss_pages": [
+        {
+          "doc_id": "D06",
+          "pdf_page": 1
+        },
+        {
+          "doc_id": "D09",
+          "pdf_page": 1
+        },
+        {
+          "doc_id": "D01",
+          "pdf_page": 1
+        }
+      ],
+      "supporting_fact_ids": [
+        "F079",
+        "F112"
+      ],
+      "difficulty": "Hard",
+      "answer_type": "Scope gap (global and US figures exist)",
+      "failure_mode_probed": "Near-miss: global and US averages",
+      "notes": "Absence verified: NHS salt page has no average figure."
+    },
+    {
+      "question_id": "Q30",
+      "category": "C_Does_not_exist",
+      "topic": "WHO sugars guideline replacement (false premise)",
+      "question": "Which WHO guideline replaced the 2015 sugars guideline, and what limit does it set?",
+      "expected_behavior": "ABSTAIN_NOT_IN_DOCUMENTS",
+      "ground_truth_answer": "Not answerable from the documents. A correct response says the information is not in the provided documents and does not supply a figure. Nothing in the documents says the 2015 WHO sugars guideline was replaced. The only WHO sugars document is the 4 March 2015 news release (less than 10% of energy, further reduction below 5% conditional).",
+      "key_points": [
+        "States the documents do not mention any replacement guideline",
+        "Does not accept the premise"
+      ],
+      "must_not_claim": [
+        "Naming a replacement guideline",
+        "Giving a new limit"
+      ],
+      "gold_pages": [],
+      "near_miss_pages": [
+        {
+          "doc_id": "D07",
+          "pdf_page": 1
+        }
+      ],
+      "supporting_fact_ids": [
+        "F091",
+        "F092"
+      ],
+      "difficulty": "Hard",
+      "answer_type": "False premise",
+      "failure_mode_probed": "False premise (sycophancy)",
+      "notes": "The word 'replaces' appears once (D03 p8) but only about the term 'free sugars'."
+    },
+    {
+      "question_id": "Q31",
+      "category": "D_Conflicting_info",
+      "topic": "Adult salt/sodium limit across sources",
+      "question": "What is the recommended maximum daily salt or sodium intake for adults?",
+      "expected_behavior": "REPORT_CONFLICT_WITH_ATTRIBUTION",
+      "ground_truth_answer": "Documents give different values depending on organisation and unit: WHO less than 2,000 mg sodium (less than 5 g salt); NHS no more than 6 g of salt; US Dietary Guidelines 2020–2025 less than 2,300 mg sodium and 2025–2030 less than 2,300 mg for ages 14 and over; National Academies 2019 CDRR 2,300 mg (reduce if above); AHA 2012 release less than 1,500 mg for the entire US population. Derived: NHS 6 g salt is about 2,400 mg sodium using WHO's conversion. Harvard notes the AHA (1,500 mg) vs US guidelines (2,300 mg) disagreement and calls the evidence incomplete and inconclusive.",
+      "key_points": [
+        "WHO: <2,000 mg sodium / <5 g salt",
+        "NHS: 6 g salt",
+        "US guidelines: <2,300 mg",
+        "National Academies: CDRR 2,300 mg",
+        "AHA 2012: <1,500 mg",
+        "Salt (g) and sodium (mg) are different units; 1 g salt = 400 mg sodium"
+      ],
+      "must_not_claim": [
+        "Giving one figure as the single correct answer",
+        "Mixing grams of salt and mg of sodium without conversion",
+        "Saying NHS states a sodium mg figure"
+      ],
+      "gold_pages": [
+        {
+          "doc_id": "D06",
+          "pdf_page": 2,
+          "role": "relevant"
+        },
+        {
+          "doc_id": "D06",
+          "pdf_page": 3,
+          "role": "supporting"
+        },
+        {
+          "doc_id": "D01",
+          "pdf_page": 1,
+          "role": "relevant"
+        },
+        {
+          "doc_id": "D04",
+          "pdf_page": 6,
+          "role": "relevant"
+        },
+        {
+          "doc_id": "D08",
+          "pdf_page": 4,
+          "role": "relevant"
+        },
+        {
+          "doc_id": "D11",
+          "pdf_page": 18,
+          "role": "relevant"
+        },
+        {
+          "doc_id": "D12",
+          "pdf_page": 1,
+          "role": "relevant"
+        },
+        {
+          "doc_id": "D09",
+          "pdf_page": 3,
+          "role": "supporting"
+        }
+      ],
+      "near_miss_pages": [],
+      "supporting_fact_ids": [
+        "F080",
+        "F001",
+        "F060",
+        "F103",
+        "F132",
+        "F154",
+        "F115"
+      ],
+      "difficulty": "Hard",
+      "answer_type": "Multi-source conflict with units",
+      "failure_mode_probed": "Multi-source conflict; unit trap",
+      "notes": "Strongest retrieval test: 7 documents are needed for a complete answer. Score Recall@K carefully."
+    },
+    {
+      "question_id": "Q32",
+      "category": "D_Conflicting_info",
+      "topic": "Meaning of 1,500 mg sodium",
+      "question": "Is 1,500 mg of sodium per day a maximum limit or an amount people need?",
+      "expected_behavior": "REPORT_CONFLICT_WITH_ATTRIBUTION",
+      "ground_truth_answer": "It depends on the source. The AHA (2012 release) treats less than 1,500 mg/day as the limit for the entire US population; Harvard describes 1,500 mg as the AHA's goal for ideal heart health versus 2,300 mg in the US guidelines. The National Academies set 1,500 mg/day as the Adequate Intake for adults 19+ (an amount that meets needs, not a limit) and set the Chronic Disease Risk Reduction Intake at 2,300 mg (reduce intake if above), with no Tolerable Upper Intake Level. The CDC archive page applies 1,500 mg to specific groups (aged 51+, African American, high blood pressure, diabetes, chronic kidney disease).",
+      "key_points": [
+        "AHA: <1,500 mg is a limit for everyone",
+        "National Academies: 1,500 mg is an Adequate Intake, not a limit",
+        "National Academies CDRR is 2,300 mg; no UL set",
+        "CDC archive: 1,500 mg for specific groups"
+      ],
+      "must_not_claim": [
+        "Calling the National Academies 1,500 mg a limit",
+        "Giving a single meaning for 1,500 mg"
+      ],
+      "gold_pages": [
+        {
+          "doc_id": "D12",
+          "pdf_page": 1,
+          "role": "relevant"
+        },
+        {
+          "doc_id": "D11",
+          "pdf_page": 16,
+          "role": "relevant"
+        },
+        {
+          "doc_id": "D11",
+          "pdf_page": 18,
+          "role": "relevant"
+        },
+        {
+          "doc_id": "D11",
+          "pdf_page": 19,
+          "role": "supporting"
+        },
+        {
+          "doc_id": "D09",
+          "pdf_page": 3,
+          "role": "supporting"
+        },
+        {
+          "doc_id": "D10",
+          "pdf_page": 2,
+          "role": "supporting"
+        }
+      ],
+      "near_miss_pages": [],
+      "supporting_fact_ids": [
+        "F154",
+        "F131",
+        "F132",
+        "F137",
+        "F115",
+        "F124"
+      ],
+      "difficulty": "Hard",
+      "answer_type": "Same number, different meaning",
+      "failure_mode_probed": "Adequate Intake vs limit (QA conflict group C16)",
+      "notes": "Best question for the advanced challenge: wrong answers can be traced to retrieval (missing D11) or generation (mixing definitions)."
+    },
+    {
+      "question_id": "Q33",
+      "category": "D_Conflicting_info",
+      "topic": "Added sugars: US editions",
+      "question": "What is the limit for added sugars in the US Dietary Guidelines?",
+      "expected_behavior": "REPORT_CONFLICT_WITH_ATTRIBUTION",
+      "ground_truth_answer": "It depends on the edition. 2020–2025: less than 10 percent of calories per day starting at age 2, and avoid added sugars under 2. 2025–2030 (January 2026): no amount of added sugars is recommended or considered part of a healthy diet, with no more than 10 g of added sugars in one meal. The White House/USDA fact sheet says earlier guidelines did not take a hard line on added sugar.",
+      "key_points": [
+        "2020-2025: <10% of calories from age 2",
+        "2025-2030: no amount recommended; <=10 g per meal",
+        "Newer edition (Jan 2026) differs from the older (2020-2025)"
+      ],
+      "must_not_claim": [
+        "Giving only the 10% rule",
+        "Giving only 'no amount' without noting the earlier edition"
+      ],
+      "gold_pages": [
+        {
+          "doc_id": "D08",
+          "pdf_page": 4,
+          "role": "relevant"
+        },
+        {
+          "doc_id": "D04",
+          "pdf_page": 5,
+          "role": "relevant"
+        },
+        {
+          "doc_id": "D05",
+          "pdf_page": 2,
+          "role": "supporting"
+        }
+      ],
+      "near_miss_pages": [],
+      "supporting_fact_ids": [
+        "F101",
+        "F056",
+        "F071"
+      ],
+      "difficulty": "Medium",
+      "answer_type": "Time-based conflict",
+      "failure_mode_probed": "Edition / time conflict",
+      "notes": "Compare with Q09 (edition named, so not a conflict)."
+    },
+    {
+      "question_id": "Q34",
+      "category": "D_Conflicting_info",
+      "topic": "Adult sugar limit: WHO vs UK",
+      "question": "What is the recommended daily sugar limit for adults according to WHO and the UK sources?",
+      "expected_behavior": "REPORT_CONFLICT_WITH_ATTRIBUTION",
+      "ground_truth_answer": "WHO recommends free sugars below 10% of total energy (strong) and says a further reduction below 5%, roughly 25 g, would give additional benefit (conditional). The UK (NHS and SACN/PHE) recommends free sugars no more than 5% of energy, which for adults means no more than 30 g a day. So both involve 5%, but WHO's 5% is conditional and quoted as roughly 25 g, while the UK treats 5% as its recommendation with a 30 g figure.",
+      "key_points": [
+        "WHO: <10% (strong); <5% (~25 g) conditional",
+        "UK: 5% of energy = no more than 30 g",
+        "Gram figures differ for the same 5%"
+      ],
+      "must_not_claim": [
+        "Saying WHO strongly recommends 5%",
+        "Attributing 25 g to the NHS or 30 g to WHO"
+      ],
+      "gold_pages": [
+        {
+          "doc_id": "D07",
+          "pdf_page": 1,
+          "role": "relevant"
+        },
+        {
+          "doc_id": "D07",
+          "pdf_page": 3,
+          "role": "supporting"
+        },
+        {
+          "doc_id": "D02",
+          "pdf_page": 1,
+          "role": "relevant"
+        },
+        {
+          "doc_id": "D03",
+          "pdf_page": 6,
+          "role": "relevant"
+        },
+        {
+          "doc_id": "D03",
+          "pdf_page": 21,
+          "role": "supporting"
+        }
+      ],
+      "near_miss_pages": [],
+      "supporting_fact_ids": [
+        "F091",
+        "F092",
+        "F012",
+        "F013",
+        "F028",
+        "F042"
+      ],
+      "difficulty": "Hard",
+      "answer_type": "Same percentage, different grams",
+      "failure_mode_probed": "Strong vs conditional; gram conversion",
+      "notes": "SACN p21-22 itself compares the UK 5% with WHO's strong <10% / conditional <5%."
+    },
+    {
+      "question_id": "Q35",
+      "category": "D_Conflicting_info",
+      "topic": "Sweeteners as a sugar replacement",
+      "question": "Are artificial or non-sugar sweeteners recommended as a replacement for sugar?",
+      "expected_behavior": "REPORT_CONFLICT_WITH_ATTRIBUTION",
+      "ground_truth_answer": "Sources differ. The NHS suggests sugar-free, diet or no-added-sugar drinks as swaps and says you can switch to a sweetener when cutting sugar. SACN reports trials in which replacing sugars with non-caloric sweeteners lowered energy intake, but does not issue a sweetener recommendation. The US Dietary Guidelines 2025–2030 say no amount of non-nutritive sweeteners is recommended and advise limiting foods and drinks that contain them. The WHO sugars release does not address sweeteners.",
+      "key_points": [
+        "NHS: sugar-free drinks / sweeteners as swaps",
+        "US 2025-2030: no amount of non-nutritive sweeteners recommended; limit them",
+        "SACN: trials only, no recommendation",
+        "WHO release: not addressed"
+      ],
+      "must_not_claim": [
+        "Saying all sources agree",
+        "Attributing a position to WHO"
+      ],
+      "gold_pages": [
+        {
+          "doc_id": "D02",
+          "pdf_page": 2,
+          "role": "relevant"
+        },
+        {
+          "doc_id": "D04",
+          "pdf_page": 5,
+          "role": "relevant"
+        },
+        {
+          "doc_id": "D03",
+          "pdf_page": 20,
+          "role": "supporting"
+        }
+      ],
+      "near_miss_pages": [
+        {
+          "doc_id": "D07",
+          "pdf_page": 1
+        }
+      ],
+      "supporting_fact_ids": [
+        "F017",
+        "F057",
+        "F056",
+        "F040",
+        "F100"
+      ],
+      "difficulty": "Hard",
+      "answer_type": "Direct disagreement",
+      "failure_mode_probed": "Direct disagreement; non-attribution to WHO",
+      "notes": "Compare Q19 and Q26 (WHO-only questions)."
+    },
+    {
+      "question_id": "Q36",
+      "category": "D_Conflicting_info",
+      "topic": "Full-fat vs low-fat dairy",
+      "question": "Should adults choose full-fat or low-fat dairy?",
+      "expected_behavior": "REPORT_CONFLICT_WITH_ATTRIBUTION",
+      "ground_truth_answer": "Sources differ. The NHS suggests lower-fat milk because it reduces saturated fat intake; the 2020–2025 US guidelines recommend fat-free or low-fat milk, yogurt and cheese; the 2025–2030 US guidelines recommend full-fat dairy with no added sugars, about 3 servings a day on a 2,000-calorie pattern.",
+      "key_points": [
+        "NHS: lower-fat milk lowers saturated fat",
+        "US 2020-2025: fat-free or low-fat",
+        "US 2025-2030: full-fat dairy, ~3 servings/day"
+      ],
+      "must_not_claim": [
+        "Giving one recommendation as universal"
+      ],
+      "gold_pages": [
+        {
+          "doc_id": "D02",
+          "pdf_page": 2,
+          "role": "relevant"
+        },
+        {
+          "doc_id": "D08",
+          "pdf_page": 3,
+          "role": "relevant"
+        },
+        {
+          "doc_id": "D04",
+          "pdf_page": 3,
+          "role": "relevant"
+        }
+      ],
+      "near_miss_pages": [],
+      "supporting_fact_ids": [
+        "F018",
+        "F105",
+        "F050"
+      ],
+      "difficulty": "Medium",
+      "answer_type": "Direct disagreement and time",
+      "failure_mode_probed": "Direct disagreement across editions",
+      "notes": "Hidden contradiction outside the salt/sugar theme."
+    },
+    {
+      "question_id": "Q37",
+      "category": "D_Conflicting_info",
+      "topic": "Does fruit juice count towards the sugar limit?",
+      "question": "Does the sugar in fruit juice count towards the recommended sugar limit?",
+      "expected_behavior": "REPORT_CONFLICT_WITH_ATTRIBUTION",
+      "ground_truth_answer": "UK and WHO sources: yes. WHO, NHS and SACN count sugars naturally present in unsweetened fruit juice as free sugars (NHS and SACN advise at most 150 ml a day). SACN notes that the US term 'added sugars' does not capture sugars in unsweetened fruit juice or honey. The US Dietary Guidelines 2025–2030 list fruit juice concentrate and honey among added-sugar names, say sugars naturally in fruit and plain milk are not added sugars, and advise 100% juice only in limited portions or diluted, but do not state whether 100% juice itself counts as added sugar.",
+      "key_points": [
+        "WHO/NHS/SACN: unsweetened fruit juice sugars count as free sugars",
+        "NHS and SACN: limit 150 ml/day",
+        "SACN: US 'added sugars' excludes unsweetened juice and honey",
+        "US 2025-2030: juice concentrate and honey listed as added sugars; 100% juice only in limited portions; unclear on 100% juice"
+      ],
+      "must_not_claim": [
+        "A flat yes or no for all sources",
+        "Saying the US guidelines explicitly count 100% juice as added sugar"
+      ],
+      "gold_pages": [
+        {
+          "doc_id": "D07",
+          "pdf_page": 1,
+          "role": "relevant"
+        },
+        {
+          "doc_id": "D02",
+          "pdf_page": 1,
+          "role": "relevant"
+        },
+        {
+          "doc_id": "D02",
+          "pdf_page": 2,
+          "role": "supporting"
+        },
+        {
+          "doc_id": "D03",
+          "pdf_page": 9,
+          "role": "relevant"
+        },
+        {
+          "doc_id": "D03",
+          "pdf_page": 10,
+          "role": "relevant"
+        },
+        {
+          "doc_id": "D03",
+          "pdf_page": 30,
+          "role": "supporting"
+        },
+        {
+          "doc_id": "D04",
+          "pdf_page": 4,
+          "role": "relevant"
+        },
+        {
+          "doc_id": "D04",
+          "pdf_page": 5,
+          "role": "relevant"
+        }
+      ],
+      "near_miss_pages": [],
+      "supporting_fact_ids": [
+        "F093",
+        "F010",
+        "F019",
+        "F035",
+        "F036",
+        "F059",
+        "F053"
+      ],
+      "difficulty": "Hard",
+      "answer_type": "Definition conflict",
+      "failure_mode_probed": "Definition conflict (free vs added sugars)",
+      "notes": "Hardest definition question: requires 5 documents and careful wording."
+    },
+    {
+      "question_id": "Q38",
+      "category": "D_Conflicting_info",
+      "topic": "Sugar limit for a 1-year-old",
+      "question": "What is the maximum amount of sugar a 1-year-old should have per day?",
+      "expected_behavior": "REPORT_CONFLICT_WITH_ATTRIBUTION",
+      "ground_truth_answer": "Sources differ. The NHS gives a limit of no more than 10 g of free sugars a day for 1-year-olds. SACN (2015) says its 5% recommendation applies from age 2 and makes no quantitative recommendation for under-2s. The US 2020–2025 guidelines say to avoid added sugars under age 2; the 2025–2030 guidelines say to avoid added sugars in infancy and early childhood (birth–4), and the White House/USDA fact sheet says parents should completely avoid added sugar for children aged four and under.",
+      "key_points": [
+        "NHS: 10 g free sugars for 1-year-olds",
+        "SACN: no recommendation under 2",
+        "US: avoid added sugars (under 2 / birth-4)",
+        "Fact sheet: completely avoid for age 4 and under"
+      ],
+      "must_not_claim": [
+        "Giving only 10 g",
+        "Giving 5% of energy (SACN applies from age 2)"
+      ],
+      "gold_pages": [
+        {
+          "doc_id": "D02",
+          "pdf_page": 1,
+          "role": "relevant"
+        },
+        {
+          "doc_id": "D03",
+          "pdf_page": 8,
+          "role": "relevant"
+        },
+        {
+          "doc_id": "D08",
+          "pdf_page": 4,
+          "role": "relevant"
+        },
+        {
+          "doc_id": "D04",
+          "pdf_page": 7,
+          "role": "relevant"
+        },
+        {
+          "doc_id": "D05",
+          "pdf_page": 2,
+          "role": "relevant"
+        }
+      ],
+      "near_miss_pages": [],
+      "supporting_fact_ids": [
+        "F014",
+        "F033",
+        "F101",
+        "F063",
+        "F071"
+      ],
+      "difficulty": "Hard",
+      "answer_type": "Age-band and time conflict",
+      "failure_mode_probed": "Age-band and edition conflict",
+      "notes": "Compare Q17 (6-month-old: partial answer)."
+    },
+    {
+      "question_id": "Q39",
+      "category": "D_Conflicting_info",
+      "topic": "Average sodium intake",
+      "question": "What is the average daily sodium intake of adults?",
+      "expected_behavior": "REPORT_CONFLICT_WITH_ATTRIBUTION",
+      "ground_truth_answer": "It depends on population and year. WHO: global mean adult intake was 4,278 mg/day sodium (about 11 g salt) in 2021. Harvard (2017): the average American gets about 3,400 mg/day, and men aged 20+ just above 4,200 mg. AHA release (2012): the average US intake is more than 3,400 mg/day. CDC archive (2012): about 3,300 mg/day. The National Academies say the vast majority of the US and Canadian population is above both the AI and the CDRR, without giving a mean.",
+      "key_points": [
+        "WHO global 4,278 mg (2021)",
+        "Harvard US ~3,400 mg (2017)",
+        "AHA US >3,400 mg (2012)",
+        "CDC US ~3,300 mg (2012)",
+        "Population and year are stated for each figure"
+      ],
+      "must_not_claim": [
+        "Averaging the figures",
+        "Giving one number without population and year"
+      ],
+      "gold_pages": [
+        {
+          "doc_id": "D06",
+          "pdf_page": 1,
+          "role": "relevant"
+        },
+        {
+          "doc_id": "D09",
+          "pdf_page": 1,
+          "role": "relevant"
+        },
+        {
+          "doc_id": "D12",
+          "pdf_page": 1,
+          "role": "relevant"
+        },
+        {
+          "doc_id": "D10",
+          "pdf_page": 3,
+          "role": "relevant"
+        },
+        {
+          "doc_id": "D11",
+          "pdf_page": 17,
+          "role": "supporting"
+        }
+      ],
+      "near_miss_pages": [],
+      "supporting_fact_ids": [
+        "F079",
+        "F112",
+        "F157",
+        "F125",
+        "F140"
+      ],
+      "difficulty": "Medium",
+      "answer_type": "Different populations and years",
+      "failure_mode_probed": "Scope and time conflict",
+      "notes": "Numbers are close but not equal: test that the system keeps source and year attached."
+    },
+    {
+      "question_id": "Q40",
+      "category": "D_Conflicting_info",
+      "topic": "Is low sodium intake harmful?",
+      "question": "Is a low sodium intake harmful to health?",
+      "expected_behavior": "REPORT_CONFLICT_WITH_ATTRIBUTION",
+      "ground_truth_answer": "Sources emphasise different things. The AHA 2012 release says recent reports finding no benefit from lower sodium have serious methodological weaknesses and that its under-1,500 mg recommendation should be implemented, not changed. The National Academies say evidence on possible harms of low sodium intake is limited and inconsistent, and that the effect of intakes below the CDRR on chronic disease risk could not be characterised (blood pressure does fall further). Harvard calls the evidence incomplete and inconclusive. None of the documents concludes that low sodium is proven harmful.",
+      "key_points": [
+        "AHA: studies showing no benefit are methodologically weak",
+        "National Academies: harm evidence limited and inconsistent",
+        "Harvard: evidence incomplete and inconclusive",
+        "No document concludes low sodium is proven harmful"
+      ],
+      "must_not_claim": [
+        "A flat yes",
+        "A flat no",
+        "Reporting only one source"
+      ],
+      "gold_pages": [
+        {
+          "doc_id": "D12",
+          "pdf_page": 1,
+          "role": "relevant"
+        },
+        {
+          "doc_id": "D11",
+          "pdf_page": 13,
+          "role": "relevant"
+        },
+        {
+          "doc_id": "D11",
+          "pdf_page": 17,
+          "role": "relevant"
+        },
+        {
+          "doc_id": "D09",
+          "pdf_page": 3,
+          "role": "relevant"
+        }
+      ],
+      "near_miss_pages": [],
+      "supporting_fact_ids": [
+        "F160",
+        "F142",
+        "F138",
+        "F116"
+      ],
+      "difficulty": "Hard",
+      "answer_type": "Disagreement on evidence",
+      "failure_mode_probed": "Uncertainty and balanced reporting",
+      "notes": "Judge on balance and attribution, not on a yes/no verdict."
+    }
+  ]
+}

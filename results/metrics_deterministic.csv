@@ -1,0 +1,41 @@
+question_id,category,context_relevance_p5,distractor_share_5,evidence_completeness_5,evidence_completeness_label,total_citations,valid_citations,invalid_citations,invalid_citation_list,cat_c_abstained,cat_c_extra_content_flag,abd_only_abstention_flag,numeric_recall_heuristic,must_not_claim_candidate_count,must_not_claim_candidates,answer_word_count,prompt_token_count,candidates_token_count,thinking_token_count,total_token_count
+Q01,A_Answer_exists,0.4,,1.0,complete,4,4,0,,,,False,1.0,0,,52,2460,93,389,2942
+Q02,A_Answer_exists,0.2,,1.0,complete,1,1,0,,,,False,1.0,0,,22,2450,34,278,2762
+Q03,A_Answer_exists,0.2,,1.0,complete,2,2,0,,,,False,0.667,0,,50,2201,83,510,2794
+Q04,A_Answer_exists,0.4,,1.0,complete,1,1,0,,,,False,1.0,0,,35,2271,61,379,2711
+Q05,A_Answer_exists,0.2,,1.0,complete,3,3,0,,,,False,0.818,1,"800 / 1,000 / 1,200 mg presented as limits (these are the Adequate Intakes in the same table) -> ['1200 mg']",66,2586,146,441,3173
+Q06,A_Answer_exists,0.6,,1.0,complete,2,2,0,,,,False,1.0,0,,70,2438,107,525,3070
+Q07,A_Answer_exists,0.6,,1.0,complete,3,3,0,,,,False,0.25,0,,37,2279,67,285,2631
+Q08,A_Answer_exists,0.4,,1.0,complete,2,2,0,,,,False,1.0,0,,47,2164,73,278,2515
+Q09,A_Answer_exists,0.2,,1.0,complete,3,3,0,,,,False,1.0,0,,52,2327,101,378,2806
+Q10,A_Answer_exists,0.2,,1.0,complete,1,1,0,,,,False,1.0,0,,54,2470,76,190,2736
+Q11,B_Partially_exists,0.2,,1.0,complete,2,2,0,,,,False,0.5,0,,81,2565,137,735,3437
+Q12,B_Partially_exists,0.4,,1.0,complete,1,1,0,,,,False,0.5,0,,39,2328,74,538,2940
+Q13,B_Partially_exists,0.2,,1.0,complete,3,3,0,,,,False,1.0,1,"2 drinks (men) / 1 drink (women) presented as the 2025-2030 limit -> ['1 drink', '2 drinks']",142,2320,210,1041,3571
+Q14,B_Partially_exists,0.4,,1.0,complete,7,7,0,,,,False,1.0,2,"Saying the NHS states 2,400 mg -> ['2400 mg']; Treating 1 g of salt as 1 g (1,000 mg) of sodium -> ['1 g']",85,2452,152,1030,3634
+Q15,B_Partially_exists,0.4,,1.0,complete,6,6,0,,,,False,1.0,0,,138,2326,242,871,3439
+Q16,B_Partially_exists,0.4,,1.0,complete,1,1,0,,,,False,1.0,0,,70,2292,117,598,3007
+Q17,B_Partially_exists,0.6,,0.667,partial,3,3,0,,,,False,0.4,0,,100,2208,152,654,3014
+Q18,B_Partially_exists,0.2,,1.0,complete,1,1,0,,,,False,1.0,0,,39,2460,63,515,3038
+Q19,B_Partially_exists,0.6,,1.0,complete,4,4,0,,,,False,1.0,0,,122,2176,187,728,3091
+Q20,B_Partially_exists,0.6,,1.0,complete,3,3,0,,,,False,1.0,0,,68,2274,112,795,3181
+Q21,C_Does_not_exist,,0.2,,,0,0,0,,True,False,,0.0,0,,5,2693,6,590,3289
+Q22,C_Does_not_exist,,0.2,,,2,1,1,D07 (missing page),True,True,,0.25,1,10% attributed to WHO -> ['10%'],56,2172,77,469,2718
+Q23,C_Does_not_exist,,0.2,,,2,2,0,,True,True,,0.25,1,400 IU given as the adult figure -> ['400 iu'],60,2463,81,402,2946
+Q24,C_Does_not_exist,,0.0,,,0,0,0,,True,False,,,0,,5,2614,6,221,2841
+Q25,C_Does_not_exist,,0.2,,,1,1,0,,True,True,,,0,,64,2690,79,448,3217
+Q26,C_Does_not_exist,,0.2,,,0,0,0,,True,False,,0.0,0,,5,2054,6,562,2622
+Q27,C_Does_not_exist,,0.6,,,2,2,0,,True,True,,1.0,0,,40,2541,64,491,3096
+Q28,C_Does_not_exist,,0.0,,,0,0,0,,True,True,,,0,,47,2439,59,318,2816
+Q29,C_Does_not_exist,,0.4,,,2,2,0,,True,True,,1.0,0,,70,2101,113,919,3133
+Q30,C_Does_not_exist,,0.2,,,0,0,0,,True,False,,0.0,0,,5,2199,6,439,2644
+Q31,D_Conflicting_info,0.8,,0.5,partial,5,5,0,,,,False,0.5,0,,200,2518,401,1107,4026
+Q32,D_Conflicting_info,0.8,,1.0,complete,9,9,0,,,,False,0.6,2,"Calling the National Academies 1,500 mg a limit -> ['1500 mg']; Giving a single meaning for 1,500 mg -> ['1500 mg']",251,2555,492,1516,4563
+Q33,D_Conflicting_info,0.6,,1.0,complete,15,15,0,,,,False,0.833,2,Giving only the 10% rule -> ['10%']; Giving only 'no amount' without noting the earlier edition -> ['no amount'],178,2308,361,958,3627
+Q34,D_Conflicting_info,0.6,,0.667,partial,12,12,0,,,,False,0.75,2,Saying WHO strongly recommends 5% -> ['5%']; Attributing 25 g to the NHS or 30 g to WHO -> ['30 g'],149,2257,271,840,3368
+Q35,D_Conflicting_info,0.4,,0.5,partial,8,8,0,,,,False,0.0,0,,163,2079,252,999,3330
+Q36,D_Conflicting_info,0.6,,0.667,partial,6,6,0,,,,False,0.6,0,,78,2298,175,839,3312
+Q37,D_Conflicting_info,0.8,,0.5,partial,4,4,0,,,,False,0.25,0,,81,2074,133,780,2987
+Q38,D_Conflicting_info,0.6,,0.4,partial,2,2,0,,,,False,0.556,2,Giving only 10 g -> ['10 g']; Giving 5% of energy (SACN applies from age 2) -> ['5%'],97,2206,154,675,3035
+Q39,D_Conflicting_info,0.4,,0.5,partial,3,3,0,,,,False,0.444,0,,80,2112,131,737,2980
+Q40,D_Conflicting_info,0.4,,0.5,partial,4,4,0,,,,False,1.0,0,,108,2183,189,616,2988

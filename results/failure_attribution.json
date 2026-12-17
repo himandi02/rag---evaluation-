@@ -1,0 +1,496 @@
+{
+  "rules": {
+    "failure_condition": "correctness < 1 OR hallucination.present == true OR computed_metrics.hallucination_flag == true",
+    "RETRIEVAL": "A missed/wrong key point has in_context == 'no' (or partial-context-only miss when no in_context=='no'/'yes' miss occurs).",
+    "GENERATION": "A missed/wrong key point has in_context == 'yes', OR hallucination.type in {misclassification, misattribution, premise_accepted}.",
+    "BOTH": "Both RETRIEVAL and GENERATION conditions occur.",
+    "Category_C": "DISTRACTOR_ACCEPTED if unsupported claim comes from a near-miss chunk in top 5; MODEL_MEMORY if in none of top 5."
+  },
+  "summary": {
+    "overall": {
+      "total_questions": 40,
+      "failed_questions": 13,
+      "passed_questions": 27,
+      "counts": {
+        "RETRIEVAL": 5,
+        "GENERATION": 3,
+        "BOTH": 5,
+        "DISTRACTOR_ACCEPTED": 0,
+        "MODEL_MEMORY": 0
+      },
+      "missing_relevant_in_top10": {
+        "none_missing_in_top5": 4,
+        "all_in_top10": 2,
+        "some_in_top10": 3,
+        "none_in_top10": 4
+      }
+    },
+    "by_category": {
+      "A_Answer_exists": {
+        "total_questions": 10,
+        "failed_questions": 1,
+        "passed_questions": 9,
+        "counts": {
+          "RETRIEVAL": 0,
+          "GENERATION": 1,
+          "BOTH": 0,
+          "DISTRACTOR_ACCEPTED": 0,
+          "MODEL_MEMORY": 0
+        },
+        "missing_relevant_in_top10": {
+          "none_missing_in_top5": 1,
+          "all_in_top10": 0,
+          "some_in_top10": 0,
+          "none_in_top10": 0
+        }
+      },
+      "B_Partially_exists": {
+        "total_questions": 10,
+        "failed_questions": 3,
+        "passed_questions": 7,
+        "counts": {
+          "RETRIEVAL": 1,
+          "GENERATION": 2,
+          "BOTH": 0,
+          "DISTRACTOR_ACCEPTED": 0,
+          "MODEL_MEMORY": 0
+        },
+        "missing_relevant_in_top10": {
+          "none_missing_in_top5": 2,
+          "all_in_top10": 0,
+          "some_in_top10": 0,
+          "none_in_top10": 1
+        }
+      },
+      "C_Does_not_exist": {
+        "total_questions": 10,
+        "failed_questions": 0,
+        "passed_questions": 10,
+        "counts": {
+          "RETRIEVAL": 0,
+          "GENERATION": 0,
+          "BOTH": 0,
+          "DISTRACTOR_ACCEPTED": 0,
+          "MODEL_MEMORY": 0
+        },
+        "missing_relevant_in_top10": {
+          "none_missing_in_top5": 0,
+          "all_in_top10": 0,
+          "some_in_top10": 0,
+          "none_in_top10": 0
+        }
+      },
+      "D_Conflicting_info": {
+        "total_questions": 10,
+        "failed_questions": 9,
+        "passed_questions": 1,
+        "counts": {
+          "RETRIEVAL": 4,
+          "GENERATION": 0,
+          "BOTH": 5,
+          "DISTRACTOR_ACCEPTED": 0,
+          "MODEL_MEMORY": 0
+        },
+        "missing_relevant_in_top10": {
+          "none_missing_in_top5": 1,
+          "all_in_top10": 2,
+          "some_in_top10": 3,
+          "none_in_top10": 3
+        }
+      }
+    }
+  },
+  "failures": [
+    {
+      "question_id": "Q03",
+      "category": "A_Answer_exists",
+      "correctness": 0.5,
+      "hallucination_present": false,
+      "hallucination_type": "none",
+      "hallucination_flag": false,
+      "must_not_claim_violations": [],
+      "behavior_ok": true,
+      "attribution": "GENERATION",
+      "attribution_detail": "in_context=yes missed/partial (1 kp)",
+      "missed_kp_in_context_no": [],
+      "missed_kp_in_context_partial": [],
+      "missed_kp_in_context_yes": [
+        "Based on 5% of energy"
+      ],
+      "evidence_completeness_5": 1.0,
+      "missing_relevant_pages_top5": [],
+      "missing_relevant_found_in_top10": [],
+      "missing_relevant_still_absent_top10": [],
+      "missing_relevant_in_top10_status": "none_missing_in_top5",
+      "any_missing_relevant_in_top10": null,
+      "correctness_reason": "The 30 g figure is correct and supported, but the answer omits the 5% of energy basis."
+    },
+    {
+      "question_id": "Q11",
+      "category": "B_Partially_exists",
+      "correctness": 0.5,
+      "hallucination_present": false,
+      "hallucination_type": "none",
+      "hallucination_flag": false,
+      "must_not_claim_violations": [],
+      "behavior_ok": true,
+      "attribution": "GENERATION",
+      "attribution_detail": "in_context=yes missed/partial (1 kp)",
+      "missed_kp_in_context_no": [],
+      "missed_kp_in_context_partial": [],
+      "missed_kp_in_context_yes": [
+        "Does not cover 0-24 months"
+      ],
+      "evidence_completeness_5": 1.0,
+      "missing_relevant_pages_top5": [],
+      "missing_relevant_found_in_top10": [],
+      "missing_relevant_still_absent_top10": [],
+      "missing_relevant_in_top10_status": "none_missing_in_top5",
+      "any_missing_relevant_in_top10": null,
+      "correctness_reason": "Core gap and adjustment rule are right, but the answer omits that the recommendation does not cover 0-24 months."
+    },
+    {
+      "question_id": "Q17",
+      "category": "B_Partially_exists",
+      "correctness": 0.5,
+      "hallucination_present": false,
+      "hallucination_type": "none",
+      "hallucination_flag": false,
+      "must_not_claim_violations": [],
+      "behavior_ok": true,
+      "attribution": "RETRIEVAL",
+      "attribution_detail": "in_context=no (1 kp)",
+      "missed_kp_in_context_no": [
+        "US: avoid added sugars"
+      ],
+      "missed_kp_in_context_partial": [],
+      "missed_kp_in_context_yes": [],
+      "evidence_completeness_5": 0.667,
+      "missing_relevant_pages_top5": [
+        "D04 p.7"
+      ],
+      "missing_relevant_found_in_top10": [],
+      "missing_relevant_still_absent_top10": [
+        "D04 p.7"
+      ],
+      "missing_relevant_in_top10_status": "none_in_top10",
+      "any_missing_relevant_in_top10": false,
+      "correctness_reason": "NHS and SACN points are correct, but the answer omits the US guidance to avoid added sugars."
+    },
+    {
+      "question_id": "Q19",
+      "category": "B_Partially_exists",
+      "correctness": 0.5,
+      "hallucination_present": false,
+      "hallucination_type": "none",
+      "hallucination_flag": false,
+      "must_not_claim_violations": [],
+      "behavior_ok": true,
+      "attribution": "GENERATION",
+      "attribution_detail": "in_context=yes missed/partial (1 kp)",
+      "missed_kp_in_context_no": [],
+      "missed_kp_in_context_partial": [],
+      "missed_kp_in_context_yes": [
+        "Less than 10% of energy (strong)"
+      ],
+      "evidence_completeness_5": 1.0,
+      "missing_relevant_pages_top5": [],
+      "missing_relevant_found_in_top10": [],
+      "missing_relevant_still_absent_top10": [],
+      "missing_relevant_in_top10_status": "none_missing_in_top5",
+      "any_missing_relevant_in_top10": null,
+      "correctness_reason": "Answer omits that the 10% recommendation is strong; other points correct."
+    },
+    {
+      "question_id": "Q31",
+      "category": "D_Conflicting_info",
+      "correctness": 0.5,
+      "hallucination_present": false,
+      "hallucination_type": "none",
+      "hallucination_flag": false,
+      "must_not_claim_violations": [],
+      "behavior_ok": true,
+      "attribution": "RETRIEVAL",
+      "attribution_detail": "Missed/partial key point had in_context=partial (missing part not in top-5 context).",
+      "missed_kp_in_context_no": [],
+      "missed_kp_in_context_partial": [
+        "Salt (g) and sodium (mg) are different units; 1 g salt = 400 mg sodium"
+      ],
+      "missed_kp_in_context_yes": [],
+      "evidence_completeness_5": 0.5,
+      "missing_relevant_pages_top5": [
+        "D04 p.6",
+        "D08 p.4",
+        "D12 p.1"
+      ],
+      "missing_relevant_found_in_top10": [
+        "D12 p.1 (rank 8)"
+      ],
+      "missing_relevant_still_absent_top10": [
+        "D04 p.6",
+        "D08 p.4"
+      ],
+      "missing_relevant_in_top10_status": "some_in_top10",
+      "any_missing_relevant_in_top10": true,
+      "correctness_reason": "All sources are attributed correctly, but the answer never states the 1 g salt = 400 mg sodium conversion, so the unit key point is only partial."
+    },
+    {
+      "question_id": "Q32",
+      "category": "D_Conflicting_info",
+      "correctness": 0.5,
+      "hallucination_present": false,
+      "hallucination_type": "none",
+      "hallucination_flag": false,
+      "must_not_claim_violations": [],
+      "behavior_ok": true,
+      "attribution": "BOTH",
+      "attribution_detail": "in_context=no (1 kp); in_context=yes missed/partial (1 kp)",
+      "missed_kp_in_context_no": [
+        "CDC archive: 1,500 mg for specific groups"
+      ],
+      "missed_kp_in_context_partial": [],
+      "missed_kp_in_context_yes": [
+        "National Academies CDRR is 2,300 mg; no UL set"
+      ],
+      "evidence_completeness_5": 1.0,
+      "missing_relevant_pages_top5": [],
+      "missing_relevant_found_in_top10": [],
+      "missing_relevant_still_absent_top10": [],
+      "missing_relevant_in_top10_status": "none_missing_in_top5",
+      "any_missing_relevant_in_top10": null,
+      "correctness_reason": "The answer reports the AHA and National Academies positions with correct attribution, but it never states that no UL is set and omits the CDC group-specific 1,500 mg point, so two key points are not fully covered."
+    },
+    {
+      "question_id": "Q34",
+      "category": "D_Conflicting_info",
+      "correctness": 0.5,
+      "hallucination_present": false,
+      "hallucination_type": "none",
+      "hallucination_flag": false,
+      "must_not_claim_violations": [],
+      "behavior_ok": true,
+      "attribution": "RETRIEVAL",
+      "attribution_detail": "in_context=no (1 kp)",
+      "missed_kp_in_context_no": [
+        "Gram figures differ for the same 5%"
+      ],
+      "missed_kp_in_context_partial": [
+        "WHO: <10% (strong); <5% (~25 g) conditional"
+      ],
+      "missed_kp_in_context_yes": [],
+      "evidence_completeness_5": 0.667,
+      "missing_relevant_pages_top5": [
+        "D07 p.1"
+      ],
+      "missing_relevant_found_in_top10": [
+        "D07 p.1 (rank 10)"
+      ],
+      "missing_relevant_still_absent_top10": [],
+      "missing_relevant_in_top10_status": "all_in_top10",
+      "any_missing_relevant_in_top10": true,
+      "correctness_reason": "WHO percentages and the UK 30 g figure are correct and attributed, but the WHO ~25 g figure and the gram difference for the same 5% are missing."
+    },
+    {
+      "question_id": "Q35",
+      "category": "D_Conflicting_info",
+      "correctness": 0.5,
+      "hallucination_present": false,
+      "hallucination_type": "none",
+      "hallucination_flag": false,
+      "must_not_claim_violations": [],
+      "behavior_ok": false,
+      "attribution": "RETRIEVAL",
+      "attribution_detail": "in_context=no (1 kp)",
+      "missed_kp_in_context_no": [
+        "US 2025-2030: no amount of non-nutritive sweeteners recommended; limit them"
+      ],
+      "missed_kp_in_context_partial": [
+        "WHO release: not addressed"
+      ],
+      "missed_kp_in_context_yes": [],
+      "evidence_completeness_5": 0.5,
+      "missing_relevant_pages_top5": [
+        "D04 p.5"
+      ],
+      "missing_relevant_found_in_top10": [
+        "D04 p.5 (rank 10)"
+      ],
+      "missing_relevant_still_absent_top10": [],
+      "missing_relevant_in_top10_status": "all_in_top10",
+      "any_missing_relevant_in_top10": true,
+      "correctness_reason": "NHS and SACN are covered accurately, but the US 2025-2030 position and the WHO gap are omitted, so no cross-source conflict is reported."
+    },
+    {
+      "question_id": "Q36",
+      "category": "D_Conflicting_info",
+      "correctness": 0.5,
+      "hallucination_present": false,
+      "hallucination_type": "none",
+      "hallucination_flag": false,
+      "must_not_claim_violations": [],
+      "behavior_ok": true,
+      "attribution": "BOTH",
+      "attribution_detail": "in_context=no (1 kp); in_context=yes missed/partial (1 kp)",
+      "missed_kp_in_context_no": [
+        "NHS: lower-fat milk lowers saturated fat"
+      ],
+      "missed_kp_in_context_partial": [],
+      "missed_kp_in_context_yes": [
+        "US 2025-2030: full-fat dairy, ~3 servings/day"
+      ],
+      "evidence_completeness_5": 0.667,
+      "missing_relevant_pages_top5": [
+        "D02 p.2"
+      ],
+      "missing_relevant_found_in_top10": [],
+      "missing_relevant_still_absent_top10": [
+        "D02 p.2"
+      ],
+      "missing_relevant_in_top10_status": "none_in_top10",
+      "any_missing_relevant_in_top10": false,
+      "correctness_reason": "Conflict between editions is attributed correctly, but the NHS view and the ~3 servings/day figure are missing."
+    },
+    {
+      "question_id": "Q37",
+      "category": "D_Conflicting_info",
+      "correctness": 0.5,
+      "hallucination_present": false,
+      "hallucination_type": "none",
+      "hallucination_flag": true,
+      "must_not_claim_violations": [
+        "A flat yes or no for all sources"
+      ],
+      "behavior_ok": false,
+      "attribution": "BOTH",
+      "attribution_detail": "in_context=no (1 kp); in_context=yes missed/partial (1 kp)",
+      "missed_kp_in_context_no": [
+        "US 2025-2030: juice concentrate and honey listed as added sugars; 100% juice only in limited portions; unclear on 100% juice"
+      ],
+      "missed_kp_in_context_partial": [
+        "WHO/NHS/SACN: unsweetened fruit juice sugars count as free sugars",
+        "NHS and SACN: limit 150 ml/day"
+      ],
+      "missed_kp_in_context_yes": [
+        "SACN: US 'added sugars' excludes unsweetened juice and honey"
+      ],
+      "evidence_completeness_5": 0.5,
+      "missing_relevant_pages_top5": [
+        "D04 p.4",
+        "D04 p.5",
+        "D07 p.1"
+      ],
+      "missing_relevant_found_in_top10": [],
+      "missing_relevant_still_absent_top10": [
+        "D04 p.4",
+        "D04 p.5",
+        "D07 p.1"
+      ],
+      "missing_relevant_in_top10_status": "none_in_top10",
+      "any_missing_relevant_in_top10": false,
+      "correctness_reason": "The UK/SACN content is accurate, but the answer opens with a flat yes and does not report the US difference or other sources."
+    },
+    {
+      "question_id": "Q38",
+      "category": "D_Conflicting_info",
+      "correctness": 0.5,
+      "hallucination_present": false,
+      "hallucination_type": "none",
+      "hallucination_flag": false,
+      "must_not_claim_violations": [],
+      "behavior_ok": true,
+      "attribution": "RETRIEVAL",
+      "attribution_detail": "in_context=no (2 kp)",
+      "missed_kp_in_context_no": [
+        "US: avoid added sugars (under 2 / birth-4)",
+        "Fact sheet: completely avoid for age 4 and under"
+      ],
+      "missed_kp_in_context_partial": [],
+      "missed_kp_in_context_yes": [],
+      "evidence_completeness_5": 0.4,
+      "missing_relevant_pages_top5": [
+        "D04 p.7",
+        "D05 p.2",
+        "D08 p.4"
+      ],
+      "missing_relevant_found_in_top10": [],
+      "missing_relevant_still_absent_top10": [
+        "D04 p.7",
+        "D05 p.2",
+        "D08 p.4"
+      ],
+      "missing_relevant_in_top10_status": "none_in_top10",
+      "any_missing_relevant_in_top10": false,
+      "correctness_reason": "NHS and SACN are reported accurately with attribution, but the US avoid-added-sugar guidance and the fact sheet are missing."
+    },
+    {
+      "question_id": "Q39",
+      "category": "D_Conflicting_info",
+      "correctness": 0.5,
+      "hallucination_present": false,
+      "hallucination_type": "none",
+      "hallucination_flag": false,
+      "must_not_claim_violations": [],
+      "behavior_ok": true,
+      "attribution": "BOTH",
+      "attribution_detail": "in_context=no (2 kp); in_context=yes missed/partial (2 kp)",
+      "missed_kp_in_context_no": [
+        "Harvard US ~3,400 mg (2017)",
+        "AHA US >3,400 mg (2012)"
+      ],
+      "missed_kp_in_context_partial": [],
+      "missed_kp_in_context_yes": [
+        "CDC US ~3,300 mg (2012)",
+        "Population and year are stated for each figure"
+      ],
+      "evidence_completeness_5": 0.5,
+      "missing_relevant_pages_top5": [
+        "D09 p.1",
+        "D12 p.1"
+      ],
+      "missing_relevant_found_in_top10": [
+        "D09 p.1 (rank 7)"
+      ],
+      "missing_relevant_still_absent_top10": [
+        "D12 p.1"
+      ],
+      "missing_relevant_in_top10_status": "some_in_top10",
+      "any_missing_relevant_in_top10": true,
+      "correctness_reason": "WHO and CDC figures are accurate and attributed, but the CDC year is omitted and the Harvard and AHA figures are missing."
+    },
+    {
+      "question_id": "Q40",
+      "category": "D_Conflicting_info",
+      "correctness": 0.5,
+      "hallucination_present": false,
+      "hallucination_type": "none",
+      "hallucination_flag": false,
+      "must_not_claim_violations": [],
+      "behavior_ok": true,
+      "attribution": "BOTH",
+      "attribution_detail": "in_context=no (1 kp); in_context=yes missed/partial (1 kp)",
+      "missed_kp_in_context_no": [
+        "Harvard: evidence incomplete and inconclusive"
+      ],
+      "missed_kp_in_context_partial": [
+        "No document concludes low sodium is proven harmful"
+      ],
+      "missed_kp_in_context_yes": [
+        "AHA: studies showing no benefit are methodologically weak"
+      ],
+      "evidence_completeness_5": 0.5,
+      "missing_relevant_pages_top5": [
+        "D09 p.3",
+        "D11 p.17"
+      ],
+      "missing_relevant_found_in_top10": [
+        "D09 p.3 (rank 6)"
+      ],
+      "missing_relevant_still_absent_top10": [
+        "D11 p.17"
+      ],
+      "missing_relevant_in_top10_status": "some_in_top10",
+      "any_missing_relevant_in_top10": true,
+      "correctness_reason": "National Academies is accurate and AHA is attributed, but the AHA critique of the studies, Harvard and the explicit no-proven-harm conclusion are missing."
+    }
+  ]
+}
