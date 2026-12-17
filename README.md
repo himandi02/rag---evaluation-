@@ -4,7 +4,7 @@ An end-to-end **Retrieval-Augmented Generation (RAG)** system and evaluation ben
 
 In addition to standard **retrieval** and **generation** metrics across four question types (*answer exists*, *partially exists*, *does not exist*, and *conflicting information*), this project addresses the advanced diagnostic challenge: **attributing every failure to retrieval, generation, or both**.
 
-> **Full Report:** [RAG_Evaluation_Report_Himandi_Weerasekara.pdf](results/RAG_Evaluation_Report_Himandi_Weerasekara.pdf) | [Markdown Report](results/REPORT.md)
+> **Full Report:** [RAG_Evaluation_Report_Himandi_Weerasekara.pdf](results/RAG_Evaluation_Report_Himandi_Weerasekara.pdf) 
 
 ---
 
@@ -127,8 +127,7 @@ rag-nutrition-eval/
 │  ├─ summarize_generation.py        Aggregate generation & judge metrics
 │  ├─ spot_check_agreement.py        Blind human vs. judge agreement (n=8)
 │  ├─ failure_attribution.py         Retrieval vs. generation attribution + top-10 check
-│  ├─ make_report.py                 Generate core figures & results/REPORT.md
-│  └─ build_pdf.py                   Generate extra DS figures, PDF & DOCX reports
+│                 
 ├─ results/                        Cached outputs, metrics, figures & final reports
 │  ├─ RAG_Evaluation_Report_Himandi_Weerasekara.pdf
 │  ├─ REPORT.md
@@ -161,8 +160,7 @@ python src/metrics_deterministic.py    # -> results/metrics_deterministic.json &
 python src/summarize_generation.py     # -> results/generation_metrics.json & .csv
 python src/spot_check_agreement.py     # -> human vs. judge agreement (n=8)
 python src/failure_attribution.py      # -> results/failure_attribution.json & .csv
-python src/make_report.py              # -> 3 core figures & results/REPORT.md
-python src/build_pdf.py                # -> 4 extra DS figures & PDF/DOCX report
+
 ```
 
 ### Re-Run Full Pipeline From Scratch (Uses Gemini API)
